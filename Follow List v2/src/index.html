@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Follow List</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="flex min-h-screen items-center justify-center bg-[#212121] p-4">
+    <main
+      id="follow-list"
+      aria-label="Follow list"
+      class="flex w-full max-w-md flex-col gap-3"
+    >
+      <article
+        aria-label="Michael K. Padilla"
+        class="flex items-center gap-4 rounded-2xl bg-[#282828] p-3 sm:gap-5"
+      >
+        <div class="relative shrink-0">
+          <img
+            src="https://img.freepik.com/free-photo/close-up-portrait-man-looking-camera-outdoors_23-2148283854.jpg?semt=ais_hybrid&w=740&q=80"
+            alt="Michael K. Padilla"
+            class="size-24 rounded-xl object-cover sm:size-28"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute -right-1.5 -bottom-1.5 flex size-5 items-center justify-center rounded-full bg-[#282828] p-1"
+          >
+            <div class="size-full rounded-full bg-purple-500"></div>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="truncate text-lg font-semibold text-white sm:text-xl">
+            Michael K. Padilla
+          </h2>
+          <p class="text-sm text-gray-400 sm:text-base">UX Designer</p>
+          <div class="mt-3 flex gap-2">
+            <button
+              type="button"
+              data-action="message"
+              class="flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white/5 text-sm font-medium text-white ring-1 ring-white/10 transition ring-inset hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7705d] active:scale-95"
+            >
+              <i class="fa-regular fa-message text-[#f7705d]" aria-hidden="true"></i
+              >Message
+            </button>
+            <button
+              type="button"
+              data-action="follow"
+              aria-pressed="false"
+              class="group/follow flex h-10 flex-1 cursor-pointer items-center justify-center rounded-xl bg-[#f7705d] text-sm font-semibold text-[#212121] shadow-lg shadow-[#f7705d]/20 transition hover:bg-[#f98b7b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7705d] active:scale-95 aria-pressed:bg-[#f7705d]/10 aria-pressed:text-[#f7705d] aria-pressed:shadow-none aria-pressed:ring-1 aria-pressed:ring-[#f7705d]/50 aria-pressed:ring-inset aria-pressed:hover:bg-[#f7705d]/20"
+            >
+              <span class="flex items-center gap-1.5 group-aria-pressed/follow:hidden">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>Follow
+              </span>
+              <span class="hidden items-center gap-1.5 group-aria-pressed/follow:flex">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>Following
+              </span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article
+        aria-label="Denice Havens"
+        class="flex items-center gap-4 rounded-2xl bg-[#282828] p-3 sm:gap-5"
+      >
+        <div class="relative shrink-0">
+          <img
+            src="https://media.istockphoto.com/id/1471845315/photo/happy-portrait-or-business-woman-taking-a-selfie-in-office-building-for-a-social-media.jpg?s=612x612&w=0&k=20&c=AOylBL01joI0zphCAFr6YVrsOgp_jd2XtVUychLXYho="
+            alt="Denice Havens"
+            class="size-24 rounded-xl object-cover sm:size-28"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute -right-1.5 -bottom-1.5 flex size-5 items-center justify-center rounded-full bg-[#282828] p-1"
+          >
+            <div class="size-full rounded-full bg-orange-500"></div>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="truncate text-lg font-semibold text-white sm:text-xl">
+            Denice Havens
+          </h2>
+          <p class="text-sm text-gray-400 sm:text-base">UI Designer</p>
+          <div class="mt-3 flex gap-2">
+            <button
+              type="button"
+              data-action="message"
+              class="flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white/5 text-sm font-medium text-white ring-1 ring-white/10 transition ring-inset hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7705d] active:scale-95"
+            >
+              <i class="fa-regular fa-message text-[#f7705d]" aria-hidden="true"></i
+              >Message
+            </button>
+            <button
+              type="button"
+              data-action="follow"
+              aria-pressed="false"
+              class="group/follow flex h-10 flex-1 cursor-pointer items-center justify-center rounded-xl bg-[#f7705d] text-sm font-semibold text-[#212121] shadow-lg shadow-[#f7705d]/20 transition hover:bg-[#f98b7b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7705d] active:scale-95 aria-pressed:bg-[#f7705d]/10 aria-pressed:text-[#f7705d] aria-pressed:shadow-none aria-pressed:ring-1 aria-pressed:ring-[#f7705d]/50 aria-pressed:ring-inset aria-pressed:hover:bg-[#f7705d]/20"
+            >
+              <span class="flex items-center gap-1.5 group-aria-pressed/follow:hidden">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>Follow
+              </span>
+              <span class="hidden items-center gap-1.5 group-aria-pressed/follow:flex">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>Following
+              </span>
+            </button>
+          </div>
+        </div>
+      </article>
+      <article
+        aria-label="Douglas Davis"
+        class="flex items-center gap-4 rounded-2xl bg-[#282828] p-3 sm:gap-5"
+      >
+        <div class="relative shrink-0">
+          <img
+            src="https://wallpapers.com/images/hd/professional-profile-pictures-1080-x-1080-460wjhrkbwdcp1ig.jpg"
+            alt="Douglas Davis"
+            class="size-24 rounded-xl object-cover sm:size-28"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute -right-1.5 -bottom-1.5 flex size-5 items-center justify-center rounded-full bg-[#282828] p-1"
+          >
+            <div class="size-full rounded-full bg-lime-500"></div>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 class="truncate text-lg font-semibold text-white sm:text-xl">
+            Douglas Davis
+          </h2>
+          <p class="text-sm text-gray-400 sm:text-base">Web Developer</p>
+          <div class="mt-3 flex gap-2">
+            <button
+              type="button"
+              data-action="message"
+              class="flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white/5 text-sm font-medium text-white ring-1 ring-white/10 transition ring-inset hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7705d] active:scale-95"
+            >
+              <i class="fa-regular fa-message text-[#f7705d]" aria-hidden="true"></i
+              >Message
+            </button>
+            <button
+              type="button"
+              data-action="follow"
+              aria-pressed="false"
+              class="group/follow flex h-10 flex-1 cursor-pointer items-center justify-center rounded-xl bg-[#f7705d] text-sm font-semibold text-[#212121] shadow-lg shadow-[#f7705d]/20 transition hover:bg-[#f98b7b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7705d] active:scale-95 aria-pressed:bg-[#f7705d]/10 aria-pressed:text-[#f7705d] aria-pressed:shadow-none aria-pressed:ring-1 aria-pressed:ring-[#f7705d]/50 aria-pressed:ring-inset aria-pressed:hover:bg-[#f7705d]/20"
+            >
+              <span class="flex items-center gap-1.5 group-aria-pressed/follow:hidden">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>Follow
+              </span>
+              <span class="hidden items-center gap-1.5 group-aria-pressed/follow:flex">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>Following
+              </span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <section
+      id="toasts"
+      aria-label="Notifications"
+      aria-live="polite"
+      class="pointer-events-none fixed inset-x-4 top-4 z-50 flex flex-col gap-2 sm:left-auto sm:w-80"
+    ></section>
+
+    <div
+      id="toast-prototype"
+      hidden
+      class="group pointer-events-auto relative flex w-full translate-x-full items-center gap-3 overflow-hidden rounded-2xl bg-[#2c2c2c] p-3 pr-11 opacity-0 shadow-2xl shadow-black/50 ring-1 ring-white/10 transition duration-300 ease-out data-[state=open]:translate-x-0 data-[state=open]:opacity-100"
+    >
+      <div class="relative shrink-0">
+        <img alt="" class="size-11 rounded-xl object-cover" />
+        <span
+          aria-hidden="true"
+          class="absolute -right-1.5 -bottom-1.5 flex size-5 items-center justify-center rounded-full bg-[#f7705d] text-xs text-[#212121] ring-3 ring-[#2c2c2c] group-data-[type=unfollow]:bg-gray-400"
+        >
+          <i data-icon class="fa-solid fa-fw"></i>
+        </span>
+      </div>
+      <div class="min-w-0">
+        <p data-title class="text-sm font-semibold text-white"></p>
+        <p data-text class="text-xs/5 text-gray-400"></p>
+      </div>
+      <button
+        type="button"
+        data-close
+        aria-label="Dismiss notification"
+        class="absolute top-2 right-2 flex size-7 cursor-pointer items-center justify-center rounded-lg text-gray-500 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#f7705d]"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div
+        class="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[#f7705d] transition-transform duration-4000 ease-linear group-data-[state=open]:scale-x-0 group-data-[type=unfollow]:bg-gray-400"
+      ></div>
+    </div>
+
+    <script>
+      const followList = document.getElementById("follow-list");
+      const toasts = document.getElementById("toasts");
+      const toastPrototype = document.getElementById("toast-prototype");
+
+      const TOAST_DURATION = 4000;
+      const MAX_TOASTS = 3;
+
+      const toastContent = {
+        follow: {
+          icon: "fa-check",
+          title: "Now following",
+          text: (name) => `${name}'s posts will show up in your feed.`,
+        },
+        unfollow: {
+          icon: "fa-user-minus",
+          title: "Unfollowed",
+          text: (name) => `You'll stop seeing posts from ${name}.`,
+        },
+        message: {
+          icon: "fa-paper-plane",
+          title: "Message request sent",
+          text: (name) => `${name} will see it in their inbox.`,
+        },
+      };
+
+      function dismissToast(toast) {
+        toast.dataset.state = "closed";
+        setTimeout(() => toast.remove(), 300);
+      }
+
+      function showToast(type, person) {
+        const { icon, title, text } = toastContent[type];
+        const toast = toastPrototype.cloneNode(true);
+
+        toast.removeAttribute("id");
+        toast.hidden = false;
+        toast.dataset.type = type;
+        toast.querySelector("img").src = person.querySelector("img").src;
+        toast.querySelector("[data-icon]").classList.add(icon);
+        toast.querySelector("[data-title]").textContent = title;
+        toast.querySelector("[data-text]").textContent = text(
+          person.getAttribute("aria-label"),
+        );
+
+        toasts.prepend(toast);
+        while (toasts.children.length > MAX_TOASTS) {
+          toasts.lastElementChild.remove();
+        }
+
+        void toast.offsetWidth;
+        toast.dataset.state = "open";
+
+        const timer = setTimeout(() => dismissToast(toast), TOAST_DURATION);
+        toast.querySelector("[data-close]").addEventListener("click", () => {
+          clearTimeout(timer);
+          dismissToast(toast);
+        });
+      }
+
+      followList.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+
+        const person = button.closest("article");
+
+        if (button.dataset.action === "follow") {
+          const following = button.getAttribute("aria-pressed") !== "true";
+          button.setAttribute("aria-pressed", String(following));
+          showToast(following ? "follow" : "unfollow", person);
+        } else {
+          showToast("message", person);
+        }
+      });
+    </script>
+  </body>
+</html>
