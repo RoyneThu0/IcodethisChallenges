@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Table 4</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+  </head>
+  <body
+    class="flex min-h-screen items-center justify-center bg-[#282828] px-4 py-12"
+  >
+    <svg class="hidden" aria-hidden="true">
+      <symbol id="wave" viewBox="0 0 288 72">
+        <path
+          class="fill-[#1e1e1e]/60"
+          d="M0 25.3C10 20.5 22 15.9 36 15.9C87 15.9 116 59 152 59C197 59 229 30.7 255 30.7C269 30.7 280 36 288 43V72H0Z"
+        />
+        <path
+          class="fill-[#1e1e1e]/40"
+          d="M0 69.5C77.3 57.7 70.8 26.6 117.5 26.6C161.1 26.6 163.9 69.6 245.3 69.6C262.6 69.6 284.4 61 288 59.6V72H0Z"
+        />
+        <path
+          class="fill-[#1e1e1e]"
+          d="M0 51.9C9.4 44 38.6 26.4 67.6 26.4C84.6 26.4 122.4 69.1 181.6 69.1C230.1 69.1 245.5 42.4 288 42.4V72H0Z"
+        />
+      </symbol>
+    </svg>
+    <main
+      aria-label="Pricing plans"
+      class="flex w-full max-w-72 flex-col gap-8 md:max-w-207 md:flex-row md:gap-0 md:-space-x-4.5"
+    >
+      <article
+        aria-label="Freelancer plan"
+        class="flex flex-1 flex-col overflow-hidden rounded-lg bg-[#303030] shadow-md shadow-black/30"
+      >
+        <header
+          class="flex h-33 flex-col items-center bg-linear-to-r from-[#ea619e] from-25% to-[#ef5a5a] to-65% bg-clip-text pt-11 text-transparent"
+        >
+          <p
+            class="flex items-baseline gap-0.5 text-5xl/12 font-bold tracking-tight"
+          >
+            $9 <span class="text-sm font-normal tracking-normal">/mo</span>
+          </p>
+          <h2 class="mt-1 pl-1 text-sm/5 tracking-[0.3em] uppercase">
+            Freelancer
+          </h2>
+        </header>
+        <svg class="block aspect-4/1 w-full" aria-hidden="true">
+          <use href="#wave" />
+        </svg>
+        <div
+          class="-mt-px flex flex-1 flex-col items-center bg-[#1e1e1e] px-4 pt-11.5 pb-7.5"
+        >
+          <ul class="space-y-2.5 text-center text-sm/5 text-[#bbb]">
+            <li>1 GB of space</li>
+            <li>Unlimited traffic</li>
+            <li>Forum access</li>
+            <li>Support at $25/hour</li>
+          </ul>
+          <button
+            type="button"
+            aria-label="Choose plan: Freelancer"
+            class="group mt-11 h-9 w-35 cursor-pointer rounded-full bg-linear-to-r from-[#ea619e] to-[#ef5a5a] p-0.5 outline-offset-4 outline-[#ea619e] focus-visible:outline-2"
+          >
+            <span
+              class="flex size-full items-center justify-center rounded-full bg-[#1e1e1e] transition-colors group-hover:bg-transparent"
+            >
+              <span
+                class="bg-linear-to-r from-[#ea619e] to-[#ef5a5a] bg-clip-text text-xs text-transparent uppercase transition-colors group-hover:text-[#1e1e1e]"
+              >
+                Choose plan
+              </span>
+            </span>
+          </button>
+        </div>
+      </article>
+      <article
+        aria-label="Business plan"
+        class="relative z-10 flex flex-1 flex-col overflow-hidden rounded-lg bg-[#303030] shadow-[0_--spacing(3)_--spacing(14)] shadow-black/40 md:scale-107"
+      >
+        <header
+          class="flex h-33 flex-col items-center bg-linear-to-r from-[#ae98c1] from-30% to-[#65d6fc] to-60% bg-clip-text pt-11 text-transparent"
+        >
+          <p
+            class="flex items-baseline gap-0.5 text-5xl/12 font-bold tracking-tight"
+          >
+            $99 <span class="text-sm font-normal tracking-normal">/mo</span>
+          </p>
+          <h2 class="mt-1 pl-1 text-sm/5 tracking-[0.3em] uppercase">
+            Business
+          </h2>
+        </header>
+        <svg class="block aspect-4/1 w-full" aria-hidden="true">
+          <use href="#wave" />
+        </svg>
+        <div
+          class="-mt-px flex flex-1 flex-col items-center bg-[#1e1e1e] px-4 pt-11.5 pb-7.5"
+        >
+          <ul class="space-y-2.5 text-center text-sm/5 text-[#bbb]">
+            <li>5 GB of space</li>
+            <li>Unlimited traffic</li>
+            <li>Forum access</li>
+            <li>Support at $5/hour</li>
+          </ul>
+          <button
+            type="button"
+            aria-label="Choose plan: Business"
+            class="group mt-11 h-9 w-35 cursor-pointer rounded-full bg-linear-to-r from-[#ae98c1] to-[#65d6fc] p-0.5 outline-offset-4 outline-[#65d6fc] focus-visible:outline-2"
+          >
+            <span
+              class="flex size-full items-center justify-center rounded-full bg-[#1e1e1e] transition-colors group-hover:bg-transparent"
+            >
+              <span
+                class="bg-linear-to-r from-[#ae98c1] to-[#65d6fc] bg-clip-text text-xs text-transparent uppercase transition-colors group-hover:text-[#1e1e1e]"
+              >
+                Choose plan
+              </span>
+            </span>
+          </button>
+        </div>
+      </article>
+      <article
+        aria-label="Enterprise plan"
+        class="flex flex-1 flex-col overflow-hidden rounded-lg bg-[#303030] shadow-md shadow-black/30"
+      >
+        <header
+          class="flex h-33 flex-col items-center bg-linear-to-r from-[#ea619e] from-25% to-[#ef5a5a] to-65% bg-clip-text pt-11 text-transparent"
+        >
+          <p
+            class="flex items-baseline gap-0.5 text-5xl/12 font-bold tracking-tight"
+          >
+            $499 <span class="text-sm font-normal tracking-normal">/mo</span>
+          </p>
+          <h2 class="mt-1 pl-1 text-sm/5 tracking-[0.3em] uppercase">
+            Enterprise
+          </h2>
+        </header>
+        <svg class="block aspect-4/1 w-full" aria-hidden="true">
+          <use href="#wave" />
+        </svg>
+        <div
+          class="-mt-px flex flex-1 flex-col items-center bg-[#1e1e1e] px-4 pt-11.5 pb-7.5"
+        >
+          <ul class="space-y-2.5 text-center text-sm/5 text-[#bbb]">
+            <li>20 GB of space</li>
+            <li>Unlimited traffic</li>
+            <li>Forum access</li>
+            <li>Free support</li>
+          </ul>
+          <button
+            type="button"
+            aria-label="Choose plan: Enterprise"
+            class="group mt-11 h-9 w-35 cursor-pointer rounded-full bg-linear-to-r from-[#ea619e] to-[#ef5a5a] p-0.5 outline-offset-4 outline-[#ea619e] focus-visible:outline-2"
+          >
+            <span
+              class="flex size-full items-center justify-center rounded-full bg-[#1e1e1e] transition-colors group-hover:bg-transparent"
+            >
+              <span
+                class="bg-linear-to-r from-[#ea619e] to-[#ef5a5a] bg-clip-text text-xs text-transparent uppercase transition-colors group-hover:text-[#1e1e1e]"
+              >
+                Choose plan
+              </span>
+            </span>
+          </button>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
