@@ -1,0 +1,1810 @@
+<!doctype html>
+<html
+  lang="en"
+  class="sm:text-sm [&::view-transition-group(clue)]:[animation-duration:400ms] [&::view-transition-new(clue)]:h-full [&::view-transition-new(clue)]:object-cover [&::view-transition-new(clue)]:object-top [&::view-transition-old(clue)]:h-full [&::view-transition-old(clue)]:object-cover [&::view-transition-old(clue)]:object-top"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend Showdown</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body
+    class="flex min-h-screen items-start justify-center bg-[#e8ecf8] text-slate-600 sm:p-4 lg:py-8"
+  >
+    <main
+      id="quiz"
+      data-screen="start"
+      class="group/quiz relative flex min-h-screen w-full max-w-4xl flex-col overflow-hidden bg-white shadow-xl shadow-[#0d6cc0]/10 sm:min-h-0"
+    >
+      <header
+        class="relative isolate shrink-0 overflow-hidden bg-linear-to-r px-6 from-[#0d70c8] via-[#0b7cc0] via-40% to-[#0aa0b2] text-white"
+      >
+        <div
+          aria-hidden="true"
+          class="absolute top-4 left-1/4 -z-10 aspect-square w-15/8 -translate-x-1/2 rounded-full bg-linear-to-r from-[#74e6eb]/0 via-[#74e6eb]/15 to-[#74e6eb]/30"
+        ></div>
+        <div
+          id="brand"
+          class="mx-auto flex max-w-2xl items-center gap-3 pt-5 pb-14 text-lg font-semibold"
+        >
+          <i class="fa-solid fa-table-cells text-2xl" aria-hidden="true"></i>
+          UI, UX and frontend quiz
+        </div>
+        <div
+          id="stats"
+          hidden
+          class="mx-auto grid max-w-2xl grid-cols-[auto_1fr] items-center gap-y-2 pt-4 pb-14 group-data-[screen=board]/quiz:max-w-3xl group-data-[screen=results]/quiz:max-w-3xl sm:grid-cols-[auto_1fr_auto] sm:pt-4 sm:pb-13 lg:grid-cols-3"
+        >
+          <ul
+            class="col-span-2 row-start-2 flex gap-6 sm:col-span-1 sm:row-start-1 sm:gap-8"
+          >
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-check text-2xl" aria-hidden="true"></i>
+              <span id="correct-count" class="text-2xl font-bold tabular-nums"
+                >0</span
+              >
+              <span class="text-lg">correct</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-xmark text-2xl" aria-hidden="true"></i>
+              <span id="wrong-count" class="text-2xl font-bold tabular-nums"
+                >0</span
+              >
+              <span class="text-lg">wrong</span>
+            </li>
+          </ul>
+          <p class="row-start-1 sm:text-center">
+            <span class="sr-only">Score</span>
+            <span
+              id="score"
+              class="inline-block text-3xl font-bold tabular-nums"
+              >$0</span
+            >
+          </p>
+          <div class="row-start-1 -mr-2 flex items-center justify-self-end sm:gap-1">
+            <button
+              type="button"
+              data-sound
+              class="group/sound flex size-10 cursor-pointer items-center justify-center rounded-lg text-xl transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white active:scale-95"
+            >
+              <span class="group-data-muted/sound:hidden">
+                <i class="fa-solid fa-volume-high fa-fw" aria-hidden="true"></i>
+              </span>
+              <span class="hidden group-data-muted/sound:inline">
+                <i class="fa-solid fa-volume-xmark fa-fw" aria-hidden="true"></i>
+              </span>
+              <span data-sound-label class="sr-only">Mute sound</span>
+            </button>
+            <button
+              id="clock"
+              type="button"
+              class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-xl font-bold tabular-nums transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white disabled:cursor-default disabled:hover:bg-transparent data-low:bg-white data-low:text-rose-700 data-low:hover:bg-rose-50 data-low:disabled:hover:bg-white sm:text-2xl"
+            >
+              <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+              <span id="clock-time">26:00</span>
+              <span class="sr-only">left. Pause the clock.</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section
+        id="screen-start"
+        aria-labelledby="start-title"
+        class="relative -mt-10 flex flex-1 flex-col px-4 pb-6 sm:px-6"
+      >
+        <div
+          id="start-card"
+          class="mx-auto w-full max-w-2xl bg-white px-6 py-6 shadow-2xl shadow-[#0d6cc0]/15 sm:px-10 sm:py-8"
+        >
+          <p class="text-lg text-slate-500">25 clues, then one final wager</p>
+          <h1
+            id="start-title"
+            class="mt-1 text-4xl font-bold text-balance text-slate-800"
+          >
+            Frontend Showdown
+          </h1>
+          <p class="mt-3 max-w-xl text-lg text-pretty">
+            Pick a category and a value, read the clue, and answer with the
+            right question. Harder clues are worth more.
+          </p>
+          <ul class="mt-5 grid gap-2.5 text-base">
+            <li class="flex gap-4">
+              <i
+                class="fa-solid fa-plus-minus fa-fw mt-1 shrink-0 text-xl text-[#0d6cc0]"
+                aria-hidden="true"
+              ></i>
+              <span
+                >Right answers add the clue's value to your score. Wrong ones
+                subtract it.</span
+              >
+            </li>
+            <li class="flex gap-4">
+              <i
+                class="fa-regular fa-bookmark fa-fw mt-1 shrink-0 text-xl text-[#0d6cc0]"
+                aria-hidden="true"
+              ></i>
+              <span
+                >Not sure? Answer later puts the clue back on the board at no
+                cost.</span
+              >
+            </li>
+            <li class="flex gap-4">
+              <i
+                class="fa-solid fa-coins fa-fw mt-1 shrink-0 text-xl text-[#0d6cc0]"
+                aria-hidden="true"
+              ></i>
+              <span
+                >One tile hides a wager, and you bet on the final question
+                too.</span
+              >
+            </li>
+          </ul>
+          <ul
+            id="start-categories"
+            aria-label="Categories"
+            class="mt-5 flex flex-wrap gap-1.5"
+          ></ul>
+        </div>
+        <div class="mt-5 flex flex-col items-center gap-1">
+          <button
+            id="start-button"
+            type="button"
+            class="h-12 w-full max-w-64 cursor-pointer rounded-xl bg-[#0d6cc0] text-base font-semibold text-white uppercase transition hover:bg-[#0a58a0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95"
+          >
+            Start game
+          </button>
+          <button
+            type="button"
+            data-sound
+            class="group/sound flex h-11 cursor-pointer items-center gap-2 rounded-xl px-4 font-medium text-[#0d6cc0] transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95"
+          >
+            <span class="group-data-muted/sound:hidden">
+              <i class="fa-solid fa-volume-high fa-fw" aria-hidden="true"></i>
+            </span>
+            <span class="hidden group-data-muted/sound:inline">
+              <i class="fa-solid fa-volume-xmark fa-fw" aria-hidden="true"></i>
+            </span>
+            <span data-sound-label>Mute sound</span>
+          </button>
+          <p id="start-best" hidden class="text-slate-500"></p>
+        </div>
+      </section>
+
+      <section
+        id="screen-board"
+        hidden
+        aria-labelledby="board-status"
+        class="relative -mt-10 flex flex-1 flex-col px-4 pb-5 sm:px-6"
+      >
+        <div
+          id="board"
+          class="mx-auto grid w-full max-w-3xl gap-3 bg-white p-3 shadow-2xl shadow-[#0d6cc0]/15 sm:grid-cols-5 sm:gap-2"
+        ></div>
+        <div
+          class="mx-auto mt-4 flex w-full max-w-3xl flex-col items-center justify-between gap-3 sm:flex-row"
+        >
+          <h2
+            id="board-status"
+            tabindex="-1"
+            class="text-lg text-slate-500 focus:outline-none"
+          ></h2>
+          <button
+            id="skip-button"
+            type="button"
+            class="h-11 w-full cursor-pointer rounded-xl border border-[#0d6cc0] px-5 font-semibold text-[#0d6cc0] uppercase transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95 sm:w-auto"
+          >
+            Go to final question
+          </button>
+        </div>
+      </section>
+
+      <form
+        id="screen-wager"
+        hidden
+        aria-labelledby="wager-title"
+        class="relative -mt-10 flex flex-1 flex-col px-4 pb-6 sm:px-6"
+      >
+        <div
+          id="wager-card"
+          class="mx-auto w-full max-w-2xl bg-white px-6 py-6 text-center shadow-2xl shadow-[#0d6cc0]/15 sm:px-12 sm:py-7"
+        >
+          <i
+            class="fa-solid fa-coins text-3xl text-[#0d6cc0]"
+            aria-hidden="true"
+          ></i>
+          <h2
+            id="wager-title"
+            tabindex="-1"
+            class="mt-2 text-3xl font-bold text-slate-800 focus:outline-none"
+          ></h2>
+          <p
+            id="wager-lead"
+            class="mx-auto mt-1 max-w-lg text-lg text-pretty"
+          ></p>
+          <p class="mt-4 text-slate-500">Category</p>
+          <p
+            id="wager-category"
+            class="text-xl font-semibold text-slate-800"
+          ></p>
+          <label for="wager-range" class="mt-4 block text-slate-500"
+            >Your wager</label
+          >
+          <output
+            id="wager-amount"
+            for="wager-range"
+            class="block text-4xl font-bold text-[#0d6cc0] tabular-nums"
+          ></output>
+          <input
+            id="wager-range"
+            type="range"
+            step="100"
+            class="mt-3 w-full max-w-md cursor-pointer accent-[#0d6cc0]"
+          />
+          <div class="mx-auto mt-3 flex max-w-md justify-center gap-2">
+            <button
+              type="button"
+              data-share="0"
+              class="h-11 flex-1 cursor-pointer rounded-xl bg-sky-50 font-semibold text-[#0d6cc0] transition hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95"
+            >
+              Lowest
+            </button>
+            <button
+              type="button"
+              data-share="0.5"
+              class="h-11 flex-1 cursor-pointer rounded-xl bg-sky-50 font-semibold text-[#0d6cc0] transition hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95"
+            >
+              Half
+            </button>
+            <button
+              type="button"
+              data-share="1"
+              class="h-11 flex-1 cursor-pointer rounded-xl bg-sky-50 font-semibold text-[#0d6cc0] transition hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95"
+            >
+              All in
+            </button>
+          </div>
+        </div>
+        <button
+          type="submit"
+          class="mx-auto mt-5 h-12 w-full max-w-64 cursor-pointer rounded-xl bg-[#0d6cc0] text-base font-semibold text-white uppercase transition hover:bg-[#0a58a0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95"
+        >
+          Lock in wager
+        </button>
+      </form>
+
+      <form
+        id="screen-question"
+        hidden
+        aria-labelledby="question-clue"
+        class="relative -mt-10 flex flex-1 flex-col px-4 pb-6 sm:px-6"
+      >
+        <div
+          id="question-card"
+          class="mx-auto w-full max-w-2xl bg-white px-6 pt-6 pb-5 shadow-2xl shadow-[#0d6cc0]/15 sm:px-12 sm:pt-7 sm:pb-6"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <p id="question-count" class="text-lg text-slate-500"></p>
+            <p class="flex items-center gap-3">
+              <span id="question-category" class="text-slate-500"></span>
+              <span
+                id="question-stake"
+                class="rounded-lg bg-linear-to-r from-[#0d6cc0] to-[#0a8296] px-3 py-1 text-lg font-bold text-white tabular-nums"
+              ></span>
+            </p>
+          </div>
+          <h2
+            id="question-clue"
+            tabindex="-1"
+            class="mt-3 text-2xl/8 text-pretty text-slate-700 focus:outline-none"
+          ></h2>
+          <fieldset id="question-options" class="mt-5">
+            <legend class="text-lg text-slate-500">Answer options</legend>
+            <div id="option-list" class="mt-2 grid gap-1"></div>
+          </fieldset>
+          <div
+            id="feedback"
+            role="status"
+            class="mt-3 border-t border-slate-200 pt-3 empty:hidden"
+          ></div>
+        </div>
+        <div
+          id="question-actions"
+          class="mx-auto mt-5 flex w-full max-w-lg flex-col justify-center gap-2 sm:flex-row"
+        >
+          <button
+            id="later-button"
+            type="button"
+            class="h-12 w-full cursor-pointer sm:flex-1 rounded-xl border border-[#0d6cc0] text-base font-semibold text-[#0d6cc0] uppercase transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95 sm:max-w-64"
+          >
+            Answer later
+          </button>
+          <button
+            id="send-button"
+            type="submit"
+            class="h-12 w-full cursor-pointer sm:flex-1 rounded-xl bg-[#0d6cc0] text-base font-semibold text-white uppercase transition hover:bg-[#0a58a0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 disabled:active:scale-100 sm:max-w-64"
+          >
+            Send answer
+          </button>
+          <button
+            id="continue-button"
+            type="button"
+            hidden
+            class="h-12 w-full cursor-pointer sm:flex-1 rounded-xl bg-[#0d6cc0] text-base font-semibold text-white uppercase transition hover:bg-[#0a58a0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95 sm:max-w-64"
+          ></button>
+        </div>
+      </form>
+
+      <section
+        id="screen-results"
+        hidden
+        aria-labelledby="results-title"
+        class="relative -mt-10 flex flex-1 flex-col px-4 pb-6 sm:px-6"
+      >
+        <div
+          class="mx-auto w-full max-w-3xl bg-white px-4 py-5 shadow-2xl shadow-[#0d6cc0]/15 sm:px-8 sm:py-6"
+        >
+          <div class="text-center">
+            <p class="text-lg text-slate-500">Final score</p>
+            <h2
+              id="results-title"
+              tabindex="-1"
+              class="text-5xl font-bold text-[#0d6cc0] tabular-nums focus:outline-none"
+            ></h2>
+            <p
+              id="results-rank"
+              class="mt-1 text-xl font-semibold text-slate-800"
+            ></p>
+            <p
+              id="results-summary"
+              class="mx-auto max-w-lg text-base text-pretty"
+            ></p>
+          </div>
+          <dl
+            class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-slate-200 py-3 text-center sm:grid-cols-4"
+          >
+            <div class="flex flex-col-reverse">
+              <dt class="text-slate-500">Answered right</dt>
+              <dd
+                id="results-correct"
+                class="text-2xl font-bold text-slate-800 tabular-nums"
+              ></dd>
+            </div>
+            <div class="flex flex-col-reverse">
+              <dt class="text-slate-500">Accuracy</dt>
+              <dd
+                id="results-accuracy"
+                class="text-2xl font-bold text-slate-800 tabular-nums"
+              ></dd>
+            </div>
+            <div class="flex flex-col-reverse">
+              <dt class="text-slate-500">Best streak</dt>
+              <dd
+                id="results-streak"
+                class="text-2xl font-bold text-slate-800 tabular-nums"
+              ></dd>
+            </div>
+            <div class="flex flex-col-reverse">
+              <dt class="text-slate-500">Time used</dt>
+              <dd
+                id="results-time"
+                class="text-2xl font-bold text-slate-800 tabular-nums"
+              ></dd>
+            </div>
+          </dl>
+          <div class="mt-4 flex flex-wrap items-end justify-between gap-2">
+            <h3 class="text-xl font-semibold text-slate-800">Your board</h3>
+            <p class="text-slate-500">Select a tile to review the clue</p>
+          </div>
+          <div
+            id="recap-board"
+            class="mt-2 grid gap-3 sm:grid-cols-5 sm:gap-2"
+          ></div>
+          <div id="recap-final" class="mt-3 grid sm:mt-2"></div>
+          <div
+            id="recap-detail"
+            aria-live="polite"
+            class="mt-3 rounded-xl bg-sky-50 p-4 empty:hidden"
+          ></div>
+        </div>
+        <div
+          class="mx-auto mt-5 flex w-full max-w-lg flex-col justify-center gap-2 sm:flex-row"
+        >
+          <button
+            id="missed-button"
+            type="button"
+            class="h-12 w-full cursor-pointer sm:flex-1 rounded-xl border border-[#0d6cc0] text-base font-semibold text-[#0d6cc0] uppercase transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95 sm:max-w-64"
+          >
+            Review missed
+          </button>
+          <button
+            id="again-button"
+            type="button"
+            class="h-12 w-full cursor-pointer sm:flex-1 rounded-xl bg-[#0d6cc0] text-base font-semibold text-white uppercase transition hover:bg-[#0a58a0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95 sm:max-w-64"
+          >
+            Play again
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      id="pause-dialog"
+      aria-labelledby="pause-title"
+      class="m-auto w-full max-w-sm bg-white p-8 text-center text-slate-600 shadow-2xl backdrop:bg-[#e8ecf8]/90 backdrop:backdrop-blur-lg max-sm:max-w-11/12"
+    >
+      <form method="dialog">
+        <i
+          class="fa-solid fa-stopwatch text-5xl text-[#0d6cc0]"
+          aria-hidden="true"
+        ></i>
+        <h2 id="pause-title" class="mt-4 text-2xl font-bold text-slate-800">
+          Clock paused
+        </h2>
+        <p class="mt-1 text-lg">
+          <span id="pause-time" class="tabular-nums"></span> left on the board
+        </p>
+        <button
+          class="mt-6 h-12 w-full cursor-pointer rounded-xl bg-[#0d6cc0] text-base font-semibold text-white uppercase transition hover:bg-[#0a58a0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95"
+        >
+          Resume
+        </button>
+      </form>
+    </dialog>
+
+    <dialog
+      id="skip-dialog"
+      aria-labelledby="skip-title"
+      class="m-auto w-full max-w-md bg-white p-8 text-center text-slate-600 shadow-2xl backdrop:bg-[#0b3c7a]/50 max-sm:max-w-11/12"
+    >
+      <form method="dialog">
+        <h2 id="skip-title" class="text-2xl font-bold text-slate-800"></h2>
+        <p class="mt-2 text-lg text-pretty">
+          Clues you leave on the board score nothing. The final question comes
+          next.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button
+            value="stay"
+            class="h-12 w-full cursor-pointer sm:flex-1 rounded-xl border border-[#0d6cc0] font-semibold text-[#0d6cc0] uppercase transition hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95"
+          >
+            Keep playing
+          </button>
+          <button
+            value="skip"
+            class="h-12 w-full cursor-pointer sm:flex-1 rounded-xl bg-[#0d6cc0] font-semibold text-white uppercase transition hover:bg-[#0a58a0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] active:scale-95"
+          >
+            Go to final
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="prototypes" hidden>
+      <li
+        data-proto="chip"
+        class="flex items-center gap-1.5 rounded-lg bg-sky-50 px-2 py-1.5 font-medium text-[#0b3c7a]"
+      >
+        <i data-icon aria-hidden="true"></i>
+        <span data-name></span>
+      </li>
+
+      <section
+        data-proto="column"
+        class="grid grid-cols-5 gap-1.5 sm:grid-cols-1 sm:gap-2"
+      >
+        <h3
+          class="col-span-5 flex items-center gap-2 rounded-lg bg-[#0b3c7a] px-3 py-1.5 font-semibold text-white sm:col-span-1 sm:min-h-15 sm:flex-col sm:justify-center sm:gap-0.5 sm:px-1 sm:py-1.5 sm:text-center"
+        >
+          <i data-icon class="sm:text-xl" aria-hidden="true"></i>
+          <span data-name></span>
+          <span
+            data-total
+            hidden
+            class="max-sm:ml-auto sm:text-sm sm:font-normal tabular-nums"
+          ></span>
+        </h3>
+      </section>
+
+      <button
+        data-proto="tile"
+        type="button"
+        class="relative flex h-11 cursor-pointer items-center justify-center rounded-lg bg-linear-to-r from-[#1168c9] to-[#0a8296] bg-size-[500%_100%] bg-position-[calc(var(--row)*25%)_0] text-sm font-bold tracking-tight text-white tabular-nums transition-[filter,translate,scale] hover:brightness-115 focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0b3c7a] active:scale-95 disabled:cursor-default disabled:bg-slate-100 disabled:bg-none disabled:text-lg disabled:text-slate-400 disabled:brightness-100 disabled:active:scale-100 sm:h-13 sm:bg-position-[calc(var(--col)*25%)_0] sm:text-2xl sm:disabled:text-xl sm:not-disabled:hover:-translate-y-0.5"
+      >
+        <span data-value></span>
+        <i
+          data-mark
+          hidden
+          class="fa-solid fa-bookmark absolute top-0 right-2 text-sm"
+          aria-hidden="true"
+        ></i>
+      </button>
+
+      <label
+        data-proto="option"
+        data-state="idle"
+        class="group/option flex cursor-pointer items-center gap-4 rounded-xl px-3 py-2.5 text-lg text-slate-600 transition has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#0d6cc0] data-[state=correct]:cursor-default data-[state=correct]:bg-emerald-50 data-[state=correct]:text-emerald-800 data-[state=idle]:hover:bg-sky-50 data-[state=muted]:cursor-default data-[state=muted]:text-slate-500 data-[state=picked]:bg-linear-to-r data-[state=picked]:from-[#0d6cc0] data-[state=picked]:to-[#0a8296] data-[state=picked]:text-white data-[state=picked]:shadow-lg data-[state=picked]:shadow-[#0d6cc0]/20 data-[state=wrong]:cursor-default data-[state=wrong]:bg-rose-50 data-[state=wrong]:text-rose-800 sm:-mx-6 sm:px-6"
+      >
+        <input type="radio" name="answer" class="sr-only" />
+        <span data-letter class="w-6 text-2xl font-bold"></span>
+        <span data-text class="flex-1"></span>
+        <span
+          class="hidden items-center gap-2 text-base font-semibold group-data-[state=correct]/option:flex"
+        >
+          <span class="max-sm:sr-only">Correct</span>
+          <i class="fa-solid fa-check text-xl" aria-hidden="true"></i>
+        </span>
+        <span
+          class="hidden items-center gap-2 text-base font-semibold group-data-[state=wrong]/option:flex"
+        >
+          <span class="max-sm:sr-only">Your answer</span>
+          <i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i>
+        </span>
+      </label>
+
+      <div data-proto="feedback">
+        <p
+          data-verdict
+          class="text-lg font-bold text-rose-700 data-right:text-emerald-700"
+        ></p>
+        <p data-why class="text-base text-pretty"></p>
+      </div>
+
+      <button
+        data-proto="recap"
+        type="button"
+        aria-pressed="false"
+        class="flex h-12 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-slate-100 text-sm font-semibold tracking-tight text-slate-600 tabular-nums transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d6cc0] aria-pressed:ring-2 aria-pressed:ring-[#0d6cc0] data-[status=correct]:bg-emerald-100 data-[status=correct]:text-emerald-800 data-[status=wrong]:bg-rose-100 data-[status=wrong]:text-rose-800 max-sm:flex-col max-sm:gap-0 sm:h-9 sm:text-base"
+      >
+        <i data-icon aria-hidden="true"></i>
+        <span data-value></span>
+      </button>
+
+      <div data-proto="detail">
+        <p class="flex flex-wrap justify-between gap-x-4 font-semibold">
+          <span data-place class="text-[#0b3c7a]"></span>
+          <span data-delta class="tabular-nums"></span>
+        </p>
+        <p data-clue class="mt-1 text-lg text-pretty text-slate-800"></p>
+        <dl class="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr]">
+          <dt class="text-slate-500">You said</dt>
+          <dd data-picked class="font-medium text-slate-800"></dd>
+          <dt class="text-slate-500 max-sm:mt-2">Answer</dt>
+          <dd data-answer class="font-medium text-emerald-800"></dd>
+        </dl>
+        <p data-why class="mt-2 text-pretty"></p>
+      </div>
+
+      <span
+        data-proto="confetti"
+        class="pointer-events-none fixed top-1/4 left-1/2 z-50 h-3 w-2 rounded-xs"
+      ></span>
+    </div>
+
+    <script>
+      const VALUES = [200, 400, 600, 800, 1000];
+      const CLOCK_MS = 26 * 60 * 1000;
+      const TOTAL_QUESTIONS = 26;
+      const BEST_KEY = "frontend-showdown-best";
+
+      const CATEGORIES = [
+        {
+          name: "UX Laws",
+          icon: "fa-solid fa-scale-balanced",
+          clues: [
+            {
+              clue: "The time it takes to reach a target depends on how far away it is and how big it is.",
+              answer: "Fitts's Law",
+              others: ["Hick's Law", "Jakob's Law"],
+              why: "Bigger, closer targets are quicker to hit, so primary buttons are large and near the thumb or cursor.",
+            },
+            {
+              clue: "The more choices you put in front of people, the longer they take to pick one.",
+              answer: "Hick's Law",
+              others: ["Miller's Law", "Parkinson's Law"],
+              why: "Decision time grows with the number and complexity of the options, so trim or group them.",
+            },
+            {
+              clue: "People spend most of their time on other sites, so they expect yours to work the same way.",
+              answer: "Jakob's Law",
+              others: ["Tesler's Law", "Postel's Law"],
+              why: "Familiar patterns let people reuse what they already know instead of learning your interface.",
+            },
+            {
+              clue: "Every system has complexity that cannot be removed, only moved between the user and the team.",
+              answer: "Tesler's Law",
+              others: ["Occam's Razor", "the Pareto Principle"],
+              why: "It is also called the law of conservation of complexity. Good design makes the product carry the load.",
+            },
+            {
+              clue: "The Doherty Threshold says productivity soars when a system responds within this many milliseconds.",
+              answer: "400",
+              others: ["100", "1,000"],
+              why: "Under 400 ms, neither the person nor the computer is left waiting on the other.",
+            },
+          ],
+        },
+        {
+          name: "Visual Design",
+          icon: "fa-solid fa-palette",
+          clues: [
+            {
+              clue: "This empty area around elements gives a layout room to breathe, whatever color it is.",
+              answer: "white space",
+              others: ["a bleed", "a baseline"],
+              why: "White space, or negative space, separates groups and points the eye at what matters.",
+            },
+            {
+              clue: "Elements that sit close together are read as one group, according to this Gestalt principle.",
+              answer: "proximity",
+              others: ["similarity", "closure"],
+              why: "Distance alone signals a relationship, which is why a label belongs nearest to its own field.",
+            },
+            {
+              clue: "This adjusts the space between one specific pair of letters.",
+              answer: "kerning",
+              others: ["tracking", "leading"],
+              why: "Tracking changes spacing across a whole run of text, and leading is the space between lines.",
+            },
+            {
+              clue: "Eye-tracking studies show people scanning text-heavy pages in this letter-shaped pattern.",
+              answer: "the F-pattern",
+              others: ["the Z-pattern", "the T-pattern"],
+              why: "Readers sweep the top lines, then run down the left edge. Clear headings break them out of it.",
+            },
+            {
+              clue: "A type scale with a 1.25 ratio goes by this musical name.",
+              answer: "a major third",
+              others: ["a minor third", "a perfect fourth"],
+              why: "A minor third is 1.2 and a perfect fourth is about 1.333.",
+            },
+          ],
+        },
+        {
+          name: "Accessibility",
+          icon: "fa-solid fa-universal-access",
+          clues: [
+            {
+              clue: "This HTML attribute gives an image a text description for people who cannot see it.",
+              answer: "alt",
+              others: ["title", "srcset"],
+              why: "Screen readers announce it. Leave it empty on images that are purely decorative.",
+            },
+            {
+              clue: "WCAG level AA asks for at least this contrast ratio on body text.",
+              answer: "4.5 to 1",
+              others: ["3 to 1", "7 to 1"],
+              why: "Large text only needs 3 to 1. Level AAA raises body text to 7 to 1.",
+            },
+            {
+              clue: "This CSS pseudo-class shows a focus ring when the browser decides it helps, such as during keyboard use.",
+              answer: ":focus-visible",
+              others: [":focus-within", ":active"],
+              why: "It keeps rings for keyboard users without drawing one on every mouse click.",
+            },
+            {
+              clue: "WCAG 2.2 level AA sets this minimum size, in CSS pixels, for pointer targets.",
+              answer: "24 by 24",
+              others: ["44 by 44", "16 by 16"],
+              why: "44 by 44 is the stricter AAA target. Smaller targets pass AA only with enough spacing around them.",
+            },
+            {
+              clue: "One item in a toolbar has tabindex 0, the rest have -1, and arrow keys move between them in this pattern.",
+              answer: "roving tabindex",
+              others: ["a focus trap", "a skip link"],
+              why: "The whole widget becomes a single Tab stop, so keyboard users are not forced through every item.",
+            },
+          ],
+        },
+        {
+          name: "CSS",
+          icon: "fa-brands fa-css3-alt",
+          clues: [
+            {
+              clue: "In a flex container, this property distributes items along the main axis.",
+              answer: "justify-content",
+              others: ["align-items", "flex-wrap"],
+              why: "align-items works on the cross axis, and flex-wrap decides whether items spill onto new lines.",
+            },
+            {
+              clue: "In clamp(1rem, 4vw, 3rem), this is the preferred value.",
+              answer: "4vw",
+              others: ["1rem", "3rem"],
+              why: "clamp() takes a minimum, a preferred value and a maximum, in that order.",
+            },
+            {
+              clue: "Unlike media queries, these style a component based on the size of an ancestor element.",
+              answer: "container queries",
+              others: ["feature queries", "cascade layers"],
+              verb: "are",
+              why: "Set container-type on the ancestor, then write @container rules for what sits inside it.",
+            },
+            {
+              clue: "An element with this display value has no box, so its children lay out as if they belonged to its parent.",
+              answer: "contents",
+              others: ["flow-root", "inline-block"],
+              why: "display: contents is handy for letting nested items join a parent grid.",
+            },
+            {
+              clue: "This pseudo-class adds zero specificity, no matter which selectors you pass it.",
+              answer: ":where()",
+              others: [":is()", ":has()"],
+              why: ":is() and :has() take the specificity of their strongest argument, while :where() always counts as zero.",
+            },
+          ],
+        },
+        {
+          name: "JavaScript",
+          icon: "fa-brands fa-js",
+          clues: [
+            {
+              clue: "This keyword declares a variable that cannot be reassigned.",
+              answer: "const",
+              others: ["let", "var"],
+              why: "The binding is fixed, but an object or array held in a const can still be changed.",
+            },
+            {
+              clue: "This array method returns a new array with every item transformed.",
+              answer: "map()",
+              others: ["forEach()", "filter()"],
+              why: "forEach() returns undefined, and filter() keeps or drops items without changing them.",
+            },
+            {
+              clue: "Call this on a submit event to stop the browser from navigating away.",
+              answer: "preventDefault()",
+              others: ["stopPropagation()", "reset()"],
+              why: "stopPropagation() only stops the event from travelling. The browser would still submit the form.",
+            },
+            {
+              clue: "With this technique, one listener on a parent handles events from all of its children.",
+              answer: "event delegation",
+              others: ["event capturing", "debouncing"],
+              why: "Events bubble up, so the parent can check event.target. It also covers children added later.",
+            },
+            {
+              clue: "Promise callbacks wait in this queue, which empties before the next timer callback runs.",
+              answer: "the microtask queue",
+              others: ["the task queue", "the render queue"],
+              why: "Microtasks run as soon as the call stack is empty, before the event loop picks up another task.",
+            },
+          ],
+        },
+      ];
+
+      const FINAL = {
+        category: "Web Performance",
+        clue: "In March 2024, this metric replaced First Input Delay as a Core Web Vital.",
+        answer: "Interaction to Next Paint",
+        others: ["Total Blocking Time", "Time to First Byte"],
+        why: "INP looks at how quickly a page responds across the whole visit, not only to the first interaction.",
+      };
+
+      const TRACKS = {
+        board: {
+          bpm: 118,
+          swing: 0,
+          lead: "pluck",
+          bars: [
+            ["D3 - - D3 - A3 - D4", "F#4 A4 C#5", "F#5 - A5 - - E5 - -"],
+            ["B2 - - B2 - F#3 - B3", "D4 F#4 A4", "- D5 - F#5 - - B4 -"],
+            ["G2 - - G2 - D3 - G3", "B3 D4 F#4", "- - B4 D5 - G5 - F#5"],
+            ["A2 - - A2 - E3 - A3", "D4 E4 G4", "E5 - - D5 - - - -"],
+            ["D3 - - D3 - A3 - F#3", "F#4 A4 C#5", "F#5 - A5 - B5 - - A5"],
+            ["B2 - - B2 - D3 - F#3", "D4 F#4 A4", "- F#5 - D5 - - F#5 -"],
+            ["E3 - - E3 - B3 - G3", "D4 G4 B4", "G5 - - F#5 - D5 - B4"],
+            ["A2 - - A2 - C#3 - E3", "C#4 E4 G4", "E5 - C#5 - A4 - - -"],
+          ],
+          drums: { kick: [0, 3], hat: [1, 2, 5, 6, 7], snap: [4] },
+        },
+        think: {
+          bpm: 92,
+          swing: 0.3,
+          lead: "mallet",
+          bars: [
+            ["A2 - C3 - E3 - G3 -", "", "- E5 - C5 B4 - - G4"],
+            ["F#2 - A2 - C3 - D3 -", "", "- A4 C5 - E5 - F#5 -"],
+            ["G2 - B2 - D3 - F#3 -", "", "D5 - - B4 - F#4 - -"],
+            ["E3 - C3 - G2 - B2 -", "", "- - E4 G4 B4 - D5 -"],
+            ["F#2 - A2 - C3 - E3 -", "", "C5 - A4 - - E4 F#4 -"],
+            ["D#3 - B2 - A2 - F#2 -", "", "- A4 - D#5 - B4 - -"],
+            ["E2 - G2 - B2 - D3 -", "", "G5 - F#5 E5 - - B4 -"],
+            ["E3 - D3 - B2 - G#2 -", "", "- - D5 - B4 G#4 - -"],
+          ],
+          drums: { tick: [0, 4], tock: [2, 6] },
+        },
+      };
+
+      const sound = createSound();
+
+      function createSound() {
+        const MUTE_KEY = "frontend-showdown-muted";
+        const STEPS = 8;
+        let muted = false;
+        let held = false;
+        let ctx, master, noise, track;
+
+        try {
+          muted = localStorage.getItem(MUTE_KEY) === "1";
+        } catch {}
+
+        function pitch(note) {
+          const [, letter, sharp, octave] = note.match(/([A-G])(#?)(\d)/);
+          const semitone =
+            { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[letter] +
+            (sharp ? 1 : 0);
+          return 440 * 2 ** ((semitone - 9) / 12 + (Number(octave) - 4));
+        }
+
+        function unlock() {
+          if (!window.AudioContext) return;
+          if (!ctx) {
+            ctx = new AudioContext();
+            master = ctx.createGain();
+            master.gain.value = muted ? 0 : 0.9;
+            master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
+            noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate);
+            const samples = noise.getChannelData(0);
+            for (let i = 0; i < samples.length; i++)
+              samples[i] = Math.random() * 2 - 1;
+            setInterval(schedule, 60);
+          }
+          if (!held) ctx.resume();
+        }
+
+        function shape(source, at, length, gain, attack, bus) {
+          const envelope = ctx.createGain();
+          envelope.gain.setValueAtTime(0.0001, at);
+          envelope.gain.linearRampToValueAtTime(gain, at + attack);
+          envelope.gain.exponentialRampToValueAtTime(0.0001, at + length);
+          source.connect(envelope).connect(bus);
+          source.start(at);
+          source.stop(at + length + 0.02);
+          source.onended = () => envelope.disconnect();
+        }
+
+        function tone(note, at, length, options = {}) {
+          const { type = "sine", gain = 0.2, slide, attack = 0.008 } = options;
+          const osc = ctx.createOscillator();
+          osc.type = type;
+          osc.frequency.setValueAtTime(
+            typeof note === "string" ? pitch(note) : note,
+            at,
+          );
+          if (slide) osc.frequency.exponentialRampToValueAtTime(slide, at + length);
+          shape(osc, at, length, gain, attack, options.bus ?? master);
+        }
+
+        function hiss(at, length, gain, frequency, bus = master) {
+          const source = ctx.createBufferSource();
+          source.buffer = noise;
+          source.loop = true;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = frequency;
+          source.connect(filter);
+          const envelope = ctx.createGain();
+          envelope.gain.setValueAtTime(gain, at);
+          envelope.gain.exponentialRampToValueAtTime(0.0001, at + length);
+          filter.connect(envelope).connect(bus);
+          source.start(at);
+          source.stop(at + length);
+          source.onended = () => envelope.disconnect();
+        }
+
+        const voices = {
+          pluck(note, at, bus) {
+            tone(note, at, 0.45, { type: "triangle", gain: 0.2, bus });
+            tone(note, at, 0.12, { type: "square", gain: 0.03, bus });
+          },
+          mallet(note, at, bus) {
+            tone(note, at, 0.7, { gain: 0.26, attack: 0.004, bus });
+            tone(pitch(note) * 4, at, 0.09, { gain: 0.07, attack: 0.002, bus });
+          },
+          bass(note, at, bus) {
+            tone(note, at, 0.42, { type: "triangle", gain: 0.3, bus });
+          },
+          chord(notes, at, bus) {
+            notes.forEach((note) =>
+              tone(note, at, 0.28, { type: "triangle", gain: 0.06, bus }),
+            );
+          },
+          kick(at, bus) {
+            tone(130, at, 0.18, { gain: 0.42, slide: 45, attack: 0.003, bus });
+          },
+          hat(at, bus) {
+            hiss(at, 0.05, 0.09, 9000, bus);
+          },
+          snap(at, bus) {
+            hiss(at, 0.13, 0.32, 1900, bus);
+          },
+          tick(at, bus) {
+            tone(1250, at, 0.05, { type: "triangle", gain: 0.1, attack: 0.002, bus });
+          },
+          tock(at, bus) {
+            tone(930, at, 0.05, { type: "triangle", gain: 0.08, attack: 0.002, bus });
+          },
+        };
+
+        function playStep({ score, bus }, step, at) {
+          const bar = Math.floor(step / STEPS) % score.bars.length;
+          const beat = step % STEPS;
+          const [bass, chord, lead] = score.bars[bar].map((row) => row.split(" "));
+          if (bass[beat] !== "-") voices.bass(bass[beat], at, bus);
+          if (lead[beat] !== "-") voices[score.lead](lead[beat], at, bus);
+          if (chord[0] && [1, 4, 6].includes(beat)) voices.chord(chord, at, bus);
+          for (const [drum, beats] of Object.entries(score.drums))
+            if (beats.includes(beat)) voices[drum](at, bus);
+        }
+
+        function schedule() {
+          if (!track || muted || ctx.state !== "running") return;
+          const length = 30 / track.score.bpm;
+          if (track.next < ctx.currentTime) track.next = ctx.currentTime + 0.05;
+          while (track.next < ctx.currentTime + 0.4) {
+            const late = track.step % 2 ? track.score.swing * length : 0;
+            playStep(track, track.step, track.next + late);
+            track.step += 1;
+            track.next += length;
+          }
+        }
+
+        function music(name) {
+          if (!ctx || track?.name === name) return;
+          if (track) {
+            const { bus } = track;
+            bus.gain.cancelScheduledValues(ctx.currentTime);
+            bus.gain.setTargetAtTime(0, ctx.currentTime, 0.07);
+            setTimeout(() => bus.disconnect(), 800);
+            track = null;
+          }
+          if (!name) return;
+          const bus = ctx.createGain();
+          bus.gain.setValueAtTime(0.0001, ctx.currentTime);
+          bus.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 0.6);
+          bus.connect(master);
+          track = {
+            name,
+            bus,
+            score: TRACKS[name],
+            step: 0,
+            next: ctx.currentTime + 0.3,
+          };
+        }
+
+        function run(notes, at, gap, length, options) {
+          notes
+            .split(" ")
+            .forEach((note, i) => tone(note, at + i * gap, length, options));
+        }
+
+        const effects = {
+          deal(at) {
+            const scale = ["D5", "E5", "F#5", "A5", "B5", "D6"];
+            for (let i = 0; i < 25; i++)
+              tone(scale[(i * 5 + 2) % scale.length], at + 0.2 + i * 0.035, 0.09, {
+                type: "triangle",
+                gain: 0.12,
+              });
+          },
+          open(at) {
+            tone(240, at, 0.28, { type: "triangle", gain: 0.2, slide: 760 });
+            hiss(at, 0.3, 0.14, 2600);
+          },
+          pick(at) {
+            tone("A5", at, 0.08, { type: "triangle", gain: 0.16 });
+          },
+          later(at) {
+            run("E5 B4", at, 0.1, 0.2, { type: "triangle", gain: 0.18 });
+          },
+          right(at) {
+            run("D5 F#5 A5", at, 0.085, 0.3, { type: "triangle", gain: 0.24 });
+            tone("D6", at + 0.255, 0.7, { gain: 0.26 });
+            tone("F#6", at + 0.255, 0.6, { gain: 0.1 });
+          },
+          wrong(at) {
+            [0, 0.2].forEach((wait, i) => {
+              tone(i ? 147 : 185, at + wait, i ? 0.5 : 0.18, {
+                type: "sawtooth",
+                gain: 0.13,
+              });
+              tone(i ? 139 : 175, at + wait, i ? 0.5 : 0.18, {
+                type: "square",
+                gain: 0.06,
+              });
+            });
+          },
+          wager(at) {
+            run("A4 C#5 E5 G5 A#5 C#6 E6 G6", at, 0.06, 0.16, {
+              type: "triangle",
+              gain: 0.17,
+            });
+            ["A4", "C#5", "E5", "G5"].forEach((note) =>
+              tone(note, at + 0.5, 1.1, { type: "triangle", gain: 0.11 }),
+            );
+            hiss(at + 0.5, 0.7, 0.12, 6000);
+          },
+          tick(at) {
+            tone(1500, at, 0.06, { type: "square", gain: 0.06, attack: 0.002 });
+          },
+          timeup(at) {
+            run("G5 E5 C5 G4", at, 0.17, 0.4, { gain: 0.24 });
+            tone(98, at + 0.68, 1.4, { type: "triangle", gain: 0.34 });
+            tone(147, at + 0.68, 1.1, { gain: 0.16 });
+          },
+          cheer(at) {
+            run("D5 D5 F#5 A5 F#5 A5", at, 0.13, 0.22, {
+              type: "triangle",
+              gain: 0.22,
+            });
+            ["D4", "A4", "D5", "F#5", "D6"].forEach((note) =>
+              tone(note, at + 0.8, 1.6, { type: "triangle", gain: 0.12 }),
+            );
+            hiss(at + 0.8, 1.1, 0.14, 7500);
+          },
+          close(at) {
+            run("A4 F#4 D4", at, 0.2, 0.5, { type: "triangle", gain: 0.2 });
+            ["D3", "A3", "E4"].forEach((note) =>
+              tone(note, at + 0.6, 1.3, { type: "triangle", gain: 0.12 }),
+            );
+          },
+        };
+
+        function play(name) {
+          if (ctx && !muted && !held && !document.hidden)
+            effects[name](ctx.currentTime + 0.02);
+        }
+
+        function hold(value) {
+          held = value;
+          if (held) ctx?.suspend();
+          else ctx?.resume();
+        }
+
+        function setMuted(value) {
+          muted = value;
+          unlock();
+          master?.gain.setTargetAtTime(muted ? 0 : 0.9, ctx.currentTime, 0.03);
+          try {
+            localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
+          } catch {}
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) ctx?.suspend();
+          else if (!held) ctx?.resume();
+        });
+
+        return { unlock, music, play, hold, setMuted, isMuted: () => muted };
+      }
+
+      const RANKS = [
+        [12000, "Design systems lead"],
+        [8000, "Senior frontend engineer"],
+        [4000, "Mid-level maker"],
+        [1, "Junior builder"],
+        [-Infinity, "Back to the docs"],
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const part = (root, name) => root.querySelector(`[data-${name}]`);
+      const stillMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      const wideBoard = matchMedia("(width >= 40rem)");
+      const quiz = $("quiz");
+      const questionForm = $("screen-question");
+      const wagerForm = $("screen-wager");
+      const wagerRange = $("wager-range");
+      let game;
+
+      function proto(name) {
+        const node = document
+          .querySelector(`#prototypes [data-proto="${name}"]`)
+          .cloneNode(true);
+        node.removeAttribute("data-proto");
+        return node;
+      }
+
+      function money(amount, signed) {
+        const sign = amount < 0 ? "−" : signed && amount > 0 ? "+" : "";
+        return `${sign}$${Math.abs(amount).toLocaleString("en-US")}`;
+      }
+
+      function time(ms) {
+        const seconds = Math.ceil(ms / 1000);
+        return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+      }
+
+      function plural(count, word) {
+        return `${count} ${word}${count === 1 ? "" : "s"}`;
+      }
+
+      function shuffle(items) {
+        const copy = [...items];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function phrase(tile, text) {
+        return `What ${tile.verb ?? "is"} ${text}?`;
+      }
+
+      function readBest() {
+        try {
+          const saved = localStorage.getItem(BEST_KEY);
+          return saved === null ? null : Number(saved);
+        } catch {
+          return null;
+        }
+      }
+
+      function saveBest(score) {
+        try {
+          localStorage.setItem(BEST_KEY, String(score));
+        } catch {}
+      }
+
+      function makeTile(source, extra) {
+        return {
+          ...source,
+          ...extra,
+          options: shuffle([source.answer, ...source.others]),
+          status: "open",
+          saved: false,
+          stake: null,
+          picked: null,
+          delta: 0,
+        };
+      }
+
+      function newGame() {
+        const tiles = CATEGORIES.flatMap((category, col) =>
+          category.clues.map((clue, row) =>
+            makeTile(clue, {
+              category: category.name,
+              col,
+              row,
+              value: VALUES[row],
+            }),
+          ),
+        );
+        const hiding = tiles.filter((tile) => tile.row >= 2);
+        hiding[Math.floor(Math.random() * hiding.length)].isWager = true;
+        game = {
+          tiles,
+          final: makeTile(FINAL, { isWager: true, isFinal: true }),
+          current: null,
+          score: 0,
+          correct: 0,
+          wrong: 0,
+          streak: 0,
+          bestStreak: 0,
+          clock: CLOCK_MS,
+          running: false,
+          timedOut: false,
+        };
+      }
+
+      const openTiles = () => game.tiles.filter((t) => t.status === "open");
+
+      function show(screen, { from, to, update, focus, ready } = {}) {
+        const swap = () => {
+          if (from) from.style.viewTransitionName = "";
+          update?.();
+          for (const name of ["start", "board", "wager", "question", "results"])
+            $(`screen-${name}`).hidden = name !== screen;
+          quiz.dataset.screen = screen;
+          $("brand").hidden = screen !== "start";
+          $("stats").hidden = screen === "start";
+          const target = to?.();
+          if (target) target.style.viewTransitionName = "clue";
+          window.scrollTo(0, 0);
+          focus?.()?.focus({ preventScroll: true });
+          ready?.();
+          return target;
+        };
+        if (!document.startViewTransition || stillMotion.matches) {
+          const target = swap();
+          if (target) target.style.viewTransitionName = "";
+          return;
+        }
+        if (from) from.style.viewTransitionName = "clue";
+        let target;
+        const transition = document.startViewTransition(() => {
+          target = swap();
+        });
+        transition.ready.catch(() => {});
+        transition.finished.finally(() => {
+          if (target) target.style.viewTransitionName = "";
+        });
+      }
+
+      function runClock(running) {
+        game.running = running;
+        $("clock").disabled = !running;
+      }
+
+      function renderClock() {
+        $("clock-time").textContent = time(game.clock);
+        $("clock").toggleAttribute("data-low", game.clock <= 60000);
+      }
+
+      function renderStats() {
+        $("score").textContent = money(game.score);
+        $("correct-count").textContent = game.correct;
+        $("wrong-count").textContent = game.wrong;
+      }
+
+      function bump(element) {
+        if (stillMotion.matches) return;
+        element.animate(
+          [{ scale: 1 }, { scale: 1.25 }, { scale: 1 }],
+          { duration: 450, easing: "ease-out" },
+        );
+      }
+
+      function renderBoard() {
+        $("board").replaceChildren(
+          ...CATEGORIES.map((category, col) => {
+            const column = proto("column");
+            column.setAttribute("aria-label", category.name);
+            part(column, "icon").className += ` ${category.icon}`;
+            part(column, "name").textContent = category.name;
+            game.tiles
+              .filter((tile) => tile.col === col)
+              .forEach((tile) => column.append(renderTile(tile)));
+            return column;
+          }),
+        );
+        const left = openTiles().length;
+        $("board-status").textContent =
+          left === 25 ? "Pick a clue to begin" : `${plural(left, "clue")} left`;
+      }
+
+      function renderTile(tile) {
+        const button = proto("tile");
+        const spent = tile.status !== "open";
+        button.style.setProperty("--col", tile.col);
+        button.style.setProperty("--row", tile.row);
+        button.dataset.tile = game.tiles.indexOf(tile);
+        button.disabled = spent;
+        part(button, "mark").hidden = spent || !tile.saved;
+        const value = part(button, "value");
+        if (spent) {
+          const icon = document.createElement("i");
+          icon.className = `fa-solid ${tile.status === "correct" ? "fa-check" : "fa-xmark"}`;
+          icon.setAttribute("aria-hidden", "true");
+          value.append(icon);
+        } else {
+          value.textContent = money(tile.value);
+        }
+        const note = spent ? `, ${tile.status}` : tile.saved ? ", saved for later" : "";
+        button.setAttribute(
+          "aria-label",
+          `${tile.category} for ${money(tile.value)}${note}`,
+        );
+        return button;
+      }
+
+      function tileButton(tile) {
+        return $("board").querySelector(
+          `[data-tile="${game.tiles.indexOf(tile)}"]`,
+        );
+      }
+
+      function dealBoard() {
+        if (stillMotion.matches) return;
+        shuffle([...$("board").querySelectorAll("[data-tile]")]).forEach(
+          (button, index) =>
+            button.animate(
+              [
+                { opacity: 0, scale: 0.6 },
+                { opacity: 1, scale: 1 },
+              ],
+              {
+                duration: 260,
+                delay: 200 + index * 35,
+                easing: "ease-out",
+                fill: "backwards",
+              },
+            ),
+        );
+      }
+
+      function startGame() {
+        newGame();
+        sound.unlock();
+        sound.play("deal");
+        sound.music("board");
+        show("board", {
+          update() {
+            renderStats();
+            renderClock();
+            renderBoard();
+          },
+          focus: () => $("board-status"),
+          ready: dealBoard,
+        });
+        runClock(true);
+      }
+
+      function backToBoard() {
+        const tile = game.current;
+        sound.music("board");
+        const wasSpent = tile.status !== "open";
+        game.current = null;
+        show("board", {
+          from: $("question-card"),
+          update: renderBoard,
+          to: () => tileButton(tile),
+          focus: () =>
+            wasSpent ? $("board-status") : tileButton(tile),
+        });
+        runClock(true);
+      }
+
+      function openTile(tile, button) {
+        if (game.current) return;
+        game.current = tile;
+        if (tile.isWager) openWager(tile, button);
+        else openQuestion(tile, button);
+      }
+
+      function openWager(tile, from) {
+        game.current = tile;
+        sound.music("think");
+        sound.play(tile.isFinal && game.timedOut ? "timeup" : "wager");
+        const max = Math.max(game.score, 1000);
+        show("wager", {
+          from,
+          to: () => from && $("wager-card"),
+          update() {
+            $("wager-title").textContent = tile.isFinal
+              ? "Final question"
+              : "Wager tile";
+            $("wager-lead").textContent = tile.isFinal
+              ? `${game.timedOut ? "Time is up on the board. " : ""}One question left. Bet up to ${money(max)} before you see it.`
+              : `You found the hidden wager. Bet up to ${money(max)} before you see the clue.`;
+            $("wager-category").textContent = tile.category;
+            wagerRange.min = tile.isFinal ? 0 : 100;
+            wagerRange.max = max;
+            setWager(0.5);
+          },
+          focus: () => $("wager-title"),
+        });
+        runClock(!tile.isFinal);
+      }
+
+      function setWager(share) {
+        const min = Number(wagerRange.min);
+        const max = Number(wagerRange.max);
+        wagerRange.value = Math.max(min, Math.round((max * share) / 100) * 100);
+        renderWager();
+      }
+
+      function renderWager() {
+        const amount = money(Number(wagerRange.value));
+        $("wager-amount").textContent = amount;
+        wagerRange.setAttribute("aria-valuetext", amount);
+      }
+
+      function openQuestion(tile, from) {
+        sound.play("open");
+        sound.music("think");
+        show("question", {
+          from,
+          to: () => from && $("question-card"),
+          update() {
+            const number = game.correct + game.wrong + 1;
+            const left = TOTAL_QUESTIONS - number;
+            $("question-count").textContent = tile.isFinal
+              ? "Final question"
+              : `Question ${number} (${left} remaining)`;
+            $("question-category").textContent = tile.category;
+            $("question-stake").textContent = money(tile.stake ?? tile.value);
+            $("question-clue").textContent = tile.clue;
+            $("question-options").disabled = false;
+            $("feedback").replaceChildren();
+            $("option-list").replaceChildren(
+              ...tile.options.map((text, index) => {
+                const option = proto("option");
+                option.querySelector("input").value = text;
+                part(option, "letter").textContent = "ABC"[index];
+                part(option, "text").textContent = phrase(tile, text);
+                return option;
+              }),
+            );
+            $("later-button").hidden = tile.isWager === true;
+            $("send-button").hidden = false;
+            $("send-button").disabled = true;
+            $("continue-button").hidden = true;
+          },
+          focus: () => $("question-clue"),
+        });
+      }
+
+      function pick(input) {
+        input.checked = true;
+        sound.play("pick");
+        $("option-list")
+          .querySelectorAll("label")
+          .forEach((option) => {
+            option.dataset.state = option.contains(input) ? "picked" : "idle";
+          });
+        $("send-button").disabled = false;
+      }
+
+      function sendAnswer() {
+        const tile = game.current;
+        const input = questionForm.querySelector("input:checked");
+        if (!input || tile.status !== "open") return;
+        runClock(false);
+        const right = input.value === tile.answer;
+        const stake = tile.stake ?? tile.value;
+        tile.picked = input.value;
+        tile.status = right ? "correct" : "wrong";
+        tile.delta = right ? stake : -stake;
+        game.score += tile.delta;
+        game[tile.status] += 1;
+        sound.music(null);
+        sound.play(tile.status === "correct" ? "right" : "wrong");
+        game.streak = right ? game.streak + 1 : 0;
+        game.bestStreak = Math.max(game.bestStreak, game.streak);
+
+        $("option-list")
+          .querySelectorAll("label")
+          .forEach((option) => {
+            const { value } = option.querySelector("input");
+            option.dataset.state =
+              value === tile.answer
+                ? "correct"
+                : value === tile.picked
+                  ? "wrong"
+                  : "muted";
+          });
+        $("question-options").disabled = true;
+
+        const feedback = proto("feedback");
+        const verdict = part(feedback, "verdict");
+        verdict.textContent = right
+          ? `Correct. ${money(tile.delta, true)}`
+          : `Not quite. ${money(tile.delta, true)}`;
+        verdict.toggleAttribute("data-right", right);
+        part(feedback, "why").textContent = tile.why;
+        $("feedback").replaceChildren(feedback);
+
+        renderStats();
+        bump($("score"));
+        $("later-button").hidden = true;
+        $("send-button").hidden = true;
+        $("continue-button").hidden = false;
+        $("continue-button").textContent = tile.isFinal
+          ? "See your score"
+          : openTiles().length
+            ? "Back to board"
+            : "Final question";
+        $("continue-button").focus();
+        if (!right && !stillMotion.matches) {
+          $("question-card").animate(
+            [0, -8, 7, -5, 3, 0].map((x) => ({ translate: `${x}px 0` })),
+            { duration: 360, easing: "ease-out" },
+          );
+        }
+      }
+
+      function carryOn() {
+        if (game.current.isFinal) return openResults();
+        if (openTiles().length) return backToBoard();
+        openWager(game.final);
+      }
+
+      function answerLater() {
+        const tile = game.current;
+        if (!tile || tile.isWager || tile.status !== "open") return;
+        tile.saved = true;
+        sound.play("later");
+        backToBoard();
+      }
+
+      function timeUp() {
+        game.timedOut = true;
+        $("pause-dialog").close();
+        $("skip-dialog").close();
+        openWager(game.final);
+      }
+
+      function openResults() {
+        const played = game.correct + game.wrong;
+        const unplayed = openTiles().length;
+        const best = readBest();
+        const isBest = best !== null && game.score > best;
+        if (best === null || isBest) saveBest(game.score);
+        const rank = RANKS.findIndex(([floor]) => game.score >= floor);
+        sound.play(rank <= 2 ? "cheer" : "close");
+
+        show("results", {
+          from: $("question-card"),
+          update() {
+            renderStats();
+            $("results-title").textContent = money(game.score);
+            $("results-rank").textContent = RANKS[rank][1];
+            $("results-summary").textContent = [
+              isBest
+                ? `New best. Your last one was ${money(best)}.`
+                : best === null
+                  ? "Your first score is on the books."
+                  : `Your best so far is ${money(best)}.`,
+              unplayed ? `You left ${plural(unplayed, "clue")} on the board.` : "",
+            ]
+              .join(" ")
+              .trim();
+            $("results-correct").textContent = `${game.correct} of ${played}`;
+            $("results-accuracy").textContent =
+              `${Math.round((game.correct / played) * 100)}%`;
+            $("results-streak").textContent = game.bestStreak;
+            $("results-time").textContent = time(CLOCK_MS - game.clock);
+            renderRecap();
+          },
+          focus: () => $("results-title"),
+          ready() {
+            countUp($("results-title"), game.score);
+            if (rank <= 2) celebrate();
+          },
+        });
+      }
+
+      function renderRecap() {
+        $("recap-board").replaceChildren(
+          ...CATEGORIES.map((category, col) => {
+            const tiles = game.tiles.filter((tile) => tile.col === col);
+            const column = proto("column");
+            column.setAttribute("aria-label", category.name);
+            part(column, "icon").className += ` ${category.icon}`;
+            part(column, "name").textContent = category.name;
+            const total = part(column, "total");
+            total.hidden = false;
+            total.textContent = money(
+              tiles.reduce((sum, tile) => sum + tile.delta, 0),
+            );
+            tiles.forEach((tile) => column.append(renderRecapTile(tile)));
+            return column;
+          }),
+        );
+        $("recap-final").replaceChildren(renderRecapTile(game.final));
+        $("recap-detail").replaceChildren();
+        $("missed-button").hidden = !game.wrong;
+      }
+
+      function renderRecapTile(tile) {
+        const button = proto("recap");
+        const icons = {
+          correct: "fa-check",
+          wrong: "fa-xmark",
+          open: "fa-minus",
+        };
+        const label = { correct: "correct", wrong: "wrong", open: "not played" };
+        button.dataset.status = tile.status;
+        part(button, "icon").className = `fa-solid ${icons[tile.status]}`;
+        part(button, "value").textContent = tile.isFinal
+          ? `Final: ${tile.category}, ${money(tile.delta, true)}`
+          : money(tile.value);
+        button.setAttribute(
+          "aria-label",
+          `${tile.isFinal ? "Final question" : `${tile.category} for ${money(tile.value)}`}, ${label[tile.status]}`,
+        );
+        button.addEventListener("click", () => openDetail(tile, button));
+        return button;
+      }
+
+      function openDetail(tile, button) {
+        document
+          .querySelectorAll("#screen-results [aria-pressed]")
+          .forEach((other) =>
+            other.setAttribute("aria-pressed", String(other === button)),
+          );
+        const detail = proto("detail");
+        part(detail, "place").textContent = tile.isFinal
+          ? `Final question: ${tile.category}`
+          : `${tile.category} for ${money(tile.value)}${tile.isWager ? " (wager tile)" : ""}`;
+        part(detail, "delta").textContent =
+          tile.status === "open" ? "Not played" : money(tile.delta, true);
+        part(detail, "clue").textContent = tile.clue;
+        part(detail, "picked").textContent = tile.picked
+          ? phrase(tile, tile.picked)
+          : "No answer";
+        part(detail, "answer").textContent = phrase(tile, tile.answer);
+        part(detail, "why").textContent = tile.why;
+        $("recap-detail").replaceChildren(detail);
+        $("recap-detail").scrollIntoView({ block: "nearest" });
+      }
+
+      function nextMissed() {
+        const missed = [
+          ...document.querySelectorAll(
+            '#screen-results [data-status="wrong"]',
+          ),
+        ];
+        const current = missed.findIndex(
+          (button) => button.getAttribute("aria-pressed") === "true",
+        );
+        missed[(current + 1) % missed.length]?.click();
+      }
+
+      function countUp(element, total) {
+        if (stillMotion.matches || document.hidden) return;
+        const begin = performance.now();
+        const step = (now) => {
+          const progress = Math.min(1, Math.max(0, (now - begin) / 900));
+          const eased = 1 - (1 - progress) ** 3;
+          element.textContent = money(
+            progress === 1 ? total : Math.round((total * eased) / 100) * 100,
+          );
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      function celebrate() {
+        if (stillMotion.matches) return;
+        const colors = ["#0d6cc0", "#3fb4de", "#74e6eb", "#fbbf24"];
+        for (let i = 0; i < 36; i++) {
+          const piece = proto("confetti");
+          piece.style.backgroundColor = colors[i % colors.length];
+          document.body.append(piece);
+          const x = (Math.random() - 0.5) * innerWidth * 0.8;
+          const lift = -80 - Math.random() * 120;
+          piece.animate(
+            [
+              { translate: "0 0", rotate: "0deg", opacity: 1 },
+              { translate: `${x * 0.6}px ${lift}px`, rotate: "200deg", offset: 0.35 },
+              {
+                translate: `${x}px ${innerHeight * 0.7}px`,
+                rotate: `${400 + Math.random() * 400}deg`,
+                opacity: 0,
+              },
+            ],
+            { duration: 1800 + Math.random() * 900, easing: "ease-out" },
+          ).onfinish = () => piece.remove();
+        }
+      }
+
+      function moveOnBoard(event) {
+        const steps = {
+          ArrowLeft: [-1, 0],
+          ArrowRight: [1, 0],
+          ArrowUp: [0, -1],
+          ArrowDown: [0, 1],
+        };
+        const step = steps[event.key];
+        const from = game?.tiles[event.target.dataset.tile];
+        if (!step || !from) return;
+        event.preventDefault();
+        const [dCol, dRow] = wideBoard.matches ? step : [step[1], step[0]];
+        let { col, row } = from;
+        while (true) {
+          col += dCol;
+          row += dRow;
+          const next = game.tiles.find((t) => t.col === col && t.row === row);
+          if (!next) return;
+          if (next.status === "open") return tileButton(next).focus();
+        }
+      }
+
+      $("start-categories").replaceChildren(
+        ...CATEGORIES.map((category) => {
+          const chip = proto("chip");
+          part(chip, "icon").className = category.icon;
+          part(chip, "name").textContent = category.name;
+          return chip;
+        }),
+      );
+
+      const savedBest = readBest();
+      if (savedBest !== null) {
+        $("start-best").hidden = false;
+        $("start-best").textContent = `Your best score is ${money(savedBest)}`;
+      }
+
+      function renderSound() {
+        document.querySelectorAll("[data-sound]").forEach((button) => {
+          button.toggleAttribute("data-muted", sound.isMuted());
+          part(button, "sound-label").textContent = sound.isMuted()
+            ? "Turn sound on"
+            : "Mute sound";
+        });
+      }
+
+      document.querySelectorAll("[data-sound]").forEach((button) =>
+        button.addEventListener("click", () => {
+          sound.setMuted(!sound.isMuted());
+          renderSound();
+        }),
+      );
+      renderSound();
+
+      $("start-button").addEventListener("click", startGame);
+      $("again-button").addEventListener("click", startGame);
+      $("missed-button").addEventListener("click", nextMissed);
+      $("later-button").addEventListener("click", answerLater);
+      $("continue-button").addEventListener("click", carryOn);
+
+      $("board").addEventListener("keydown", moveOnBoard);
+      $("board").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-tile]");
+        if (button) openTile(game.tiles[button.dataset.tile], button);
+      });
+
+      wagerRange.addEventListener("input", renderWager);
+      wagerForm.addEventListener("click", (event) => {
+        const { share } = event.target.dataset;
+        if (share) setWager(Number(share));
+      });
+      wagerForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        game.current.stake = Number(wagerRange.value);
+        openQuestion(game.current, $("wager-card"));
+      });
+
+      questionForm.addEventListener("change", (event) => pick(event.target));
+      questionForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        sendAnswer();
+      });
+      questionForm.addEventListener("keydown", (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+        if (game.current?.status !== "open") return;
+        if (event.key === "Escape") return answerLater();
+        const index = "abc".indexOf(event.key.toLowerCase());
+        const input = questionForm.querySelectorAll("input")[index];
+        if (index === -1 || !input) return;
+        pick(input);
+        input.focus();
+      });
+
+      $("clock").addEventListener("click", () => {
+        runClock(false);
+        sound.hold(true);
+        $("pause-time").textContent = time(game.clock);
+        $("pause-dialog").showModal();
+      });
+      $("pause-dialog").addEventListener("close", () => {
+        sound.hold(false);
+        if (!game.timedOut) runClock(true);
+      });
+
+      $("skip-button").addEventListener("click", () => {
+        $("skip-title").textContent = `Skip ${plural(openTiles().length, "clue")}?`;
+        $("skip-dialog").returnValue = "stay";
+        $("skip-dialog").showModal();
+      });
+      $("skip-dialog").addEventListener("close", (event) => {
+        if (event.target.returnValue === "skip" && !game.timedOut)
+          openWager(game.final);
+      });
+
+      let lastTick = performance.now();
+      setInterval(() => {
+        const now = performance.now();
+        if (game?.running) {
+          const before = Math.ceil(game.clock / 1000);
+          game.clock = Math.max(0, game.clock - (now - lastTick));
+          const after = Math.ceil(game.clock / 1000);
+          if (after < before && after > 0 && after <= 10) sound.play("tick");
+          renderClock();
+          if (game.clock === 0) timeUp();
+        }
+        lastTick = now;
+      }, 250);
+    </script>
+  </body>
+</html>
