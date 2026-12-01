@@ -177,6 +177,22 @@
             <span data-sound-label>Mute sound</span>
           </button>
           <p id="start-best" hidden class="text-slate-500"></p>
+          <p
+            id="sound-credits"
+            class="mt-1 max-w-2xl text-center text-sm text-balance text-slate-500"
+          >
+            Music: "Happy Happy Game Show" and "Thinking Music" by Kevin MacLeod
+            (<a
+              href="https://incompetech.com"
+              class="underline hover:text-[#0d6cc0]"
+              >incompetech.com</a
+            >),
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              class="underline hover:text-[#0d6cc0]"
+              >CC BY 4.0</a
+            >. Effects: Kenney, David Pride and PDSounds, CC0.
+          </p>
         </div>
       </section>
 
@@ -788,6 +804,37 @@
         why: "INP looks at how quickly a page responds across the whole visit, not only to the first interaction.",
       };
 
+      const COMMONS = "https://upload.wikimedia.org/wikipedia/commons";
+      const KENNEY =
+        "https://cdn.jsdelivr.net/gh/Calinou/kenney-interface-sounds@1.0.0/addons/kenney_interface_sounds";
+
+      const RECORDINGS = {
+        board: {
+          src: `${COMMONS}/1/14/Happy_Happy_Game_Show_%28ISRC_USUAN1600006%29.mp3`,
+          gain: 0.17,
+          end: 152.4,
+        },
+        think: {
+          src: `${COMMONS}/a/a2/Thinking_Music_%28ISRC_USUAN1600060%29.mp3`,
+          gain: 0.8,
+          end: 193,
+        },
+      };
+
+      const SAMPLES = {
+        open: { src: `${KENNEY}/maximize_006.wav`, gain: 0.3 },
+        pick: { src: `${KENNEY}/select_002.wav`, gain: 0.3 },
+        later: { src: `${KENNEY}/drop_003.wav`, gain: 0.4 },
+        right: { src: `${KENNEY}/confirmation_002.wav`, gain: 0.45 },
+        wrong: { src: `${COMMONS}/5/55/Buzzer.wav`, gain: 0.3, length: 0.9 },
+        tick: { src: `${KENNEY}/tick_002.wav`, gain: 0.4 },
+        timeup: {
+          src: `${COMMONS}/4/42/Gong_or_bell_vibrant_%28short%29.ogg`,
+          gain: 0.5,
+          offset: 0.2,
+        },
+      };
+
       const TRACKS = {
         board: {
           bpm: 118,
@@ -830,7 +877,9 @@
         const STEPS = 8;
         let muted = false;
         let held = false;
-        let ctx, master, noise, track;
+        const players = {};
+        const buffers = {};
+        let ctx, master, noise, track, wanted;
 
         try {
           muted = localStorage.getItem(MUTE_KEY) === "1";
@@ -856,6 +905,8 @@
             for (let i = 0; i < samples.length; i++)
               samples[i] = Math.random() * 2 - 1;
             setInterval(schedule, 60);
+            Object.keys(RECORDINGS).forEach(addPlayer);
+            Object.keys(SAMPLES).forEach(loadSample);
           }
           if (!held) ctx.resume();
         }
@@ -957,27 +1008,105 @@
           }
         }
 
-        function music(name) {
-          if (!ctx || track?.name === name) return;
-          if (track) {
-            const { bus } = track;
-            bus.gain.cancelScheduledValues(ctx.currentTime);
-            bus.gain.setTargetAtTime(0, ctx.currentTime, 0.07);
-            setTimeout(() => bus.disconnect(), 800);
-            track = null;
-          }
-          if (!name) return;
+        function addPlayer(name) {
+          const { src, end } = RECORDINGS[name];
+          const element = new Audio();
+          element.crossOrigin = "anonymous";
+          element.preload = muted ? "none" : "auto";
+          element.src = src;
+          const bus = ctx.createGain();
+          bus.gain.value = 0;
+          ctx.createMediaElementSource(element).connect(bus).connect(master);
+          const player = { element, bus, failed: false };
+          element.addEventListener("timeupdate", () => {
+            if (element.currentTime > end) element.currentTime = 0;
+          });
+          element.addEventListener("error", () => {
+            player.failed = true;
+            if (wanted === name) startSynth(name);
+          });
+          players[name] = player;
+        }
+
+        async function loadSample(name) {
+          try {
+            const response = await fetch(SAMPLES[name].src);
+            if (!response.ok) return;
+            buffers[name] = await ctx.decodeAudioData(
+              await response.arrayBuffer(),
+            );
+          } catch {}
+        }
+
+        function playSample(name, at) {
+          const { gain, offset = 0, length } = SAMPLES[name];
+          const source = ctx.createBufferSource();
+          const envelope = ctx.createGain();
+          const seconds = length ?? buffers[name].duration - offset;
+          source.buffer = buffers[name];
+          envelope.gain.setValueAtTime(gain, at);
+          envelope.gain.setValueAtTime(gain, at + Math.max(0, seconds - 0.08));
+          envelope.gain.linearRampToValueAtTime(0, at + seconds);
+          source.connect(envelope).connect(master);
+          source.start(at, offset, seconds);
+          source.onended = () => envelope.disconnect();
+        }
+
+        function startSynth(name) {
           const bus = ctx.createGain();
           bus.gain.setValueAtTime(0.0001, ctx.currentTime);
           bus.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 0.6);
           bus.connect(master);
           track = {
-            name,
             bus,
             score: TRACKS[name],
             step: 0,
             next: ctx.currentTime + 0.3,
           };
+        }
+
+        function stopSynth() {
+          if (!track) return;
+          const { bus } = track;
+          bus.gain.cancelScheduledValues(ctx.currentTime);
+          bus.gain.setTargetAtTime(0, ctx.currentTime, 0.07);
+          setTimeout(() => bus.disconnect(), 800);
+          track = null;
+        }
+
+        function music(name) {
+          if (!ctx || wanted === name) return;
+          const leaving = wanted;
+          wanted = name;
+          stopSynth();
+          if (leaving) {
+            const { element, bus } = players[leaving];
+            bus.gain.setTargetAtTime(0, ctx.currentTime, 0.07);
+            setTimeout(() => {
+              if (wanted !== leaving) element.pause();
+            }, 500);
+          }
+          if (!name) return;
+          if (players[name].failed) return startSynth(name);
+          players[name].bus.gain.setTargetAtTime(
+            RECORDINGS[name].gain,
+            ctx.currentTime + 0.15,
+            0.2,
+          );
+          syncPlayer();
+        }
+
+        function syncPlayer() {
+          const player = players[wanted];
+          if (!player || player.failed) return;
+          if (muted || held || document.hidden) player.element.pause();
+          else player.element.play().catch(() => {});
+        }
+
+        function rewind() {
+          Object.values(players).forEach(({ element }) => {
+            element.currentTime = 0;
+          });
         }
 
         function run(notes, at, gap, length, options) {
@@ -1059,14 +1188,17 @@
         };
 
         function play(name) {
-          if (ctx && !muted && !held && !document.hidden)
-            effects[name](ctx.currentTime + 0.02);
+          if (!ctx || muted || held || document.hidden) return;
+          const at = ctx.currentTime + 0.02;
+          if (buffers[name]) playSample(name, at);
+          else effects[name](at);
         }
 
         function hold(value) {
           held = value;
           if (held) ctx?.suspend();
           else ctx?.resume();
+          syncPlayer();
         }
 
         function setMuted(value) {
@@ -1076,14 +1208,24 @@
           try {
             localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
           } catch {}
+          syncPlayer();
         }
 
         document.addEventListener("visibilitychange", () => {
           if (document.hidden) ctx?.suspend();
           else if (!held) ctx?.resume();
+          syncPlayer();
         });
 
-        return { unlock, music, play, hold, setMuted, isMuted: () => muted };
+        return {
+          unlock,
+          music,
+          play,
+          hold,
+          rewind,
+          setMuted,
+          isMuted: () => muted,
+        };
       }
 
       const RANKS = [
@@ -1324,6 +1466,7 @@
       function startGame() {
         newGame();
         sound.unlock();
+        sound.rewind();
         sound.play("deal");
         sound.music("board");
         show("board", {
