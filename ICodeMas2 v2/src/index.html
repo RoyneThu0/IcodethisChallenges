@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en" class="sm:text-sm">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICodeMas#2</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="min-h-screen bg-teal-500 flex items-center justify-center py-10">
+    <main
+      class="relative w-11/12 bg-white max-w-5xl mx-auto p-6 sm:p-10 rounded-xl"
+    >
+      <button
+        id="cart-button"
+        popovertarget="cart"
+        aria-label="Cart, empty"
+        class="absolute top-4 right-4 sm:top-6 sm:right-6 size-11 grid place-items-center rounded-full bg-teal-50 text-lg text-teal-700 hover:bg-teal-100 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+      >
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+        <span
+          id="cart-count"
+          hidden
+          class="absolute -top-1 -right-1 min-w-5 h-5 px-1 grid place-items-center rounded-full bg-red-500 text-xs font-bold text-white tabular-nums"
+          >0</span
+        >
+      </button>
+
+      <header class="text-center mb-6">
+        <h1
+          class="text-3xl md:text-4xl font-bold text-gray-900 mb-2 px-10 sm:px-0 text-balance"
+        >
+          Featured Products
+        </h1>
+        <p class="text-gray-600 max-w-2xl mx-auto text-base">
+          Discover the magic of the season with our handpicked Featured
+          Products. From enchanting decorations to delightful gifts, these
+          curated items are sure to add a touch of joy to your festive
+          celebrations.
+        </p>
+      </header>
+
+      <div
+        id="product-tabs"
+        role="tablist"
+        aria-label="Featured products"
+        class="mb-6 flex gap-3 sm:gap-4 justify-center items-stretch"
+      >
+        <button
+          id="tab-tree"
+          role="tab"
+          aria-selected="true"
+          aria-controls="product-panel"
+          data-product="tree"
+          class="relative flex-1 max-w-44 rounded-lg border-2 border-gray-200 bg-white p-2 sm:p-4 cursor-pointer transition-shadow hover:shadow-xl aria-selected:border-4 aria-selected:border-teal-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+        >
+          <span
+            class="absolute top-2 left-2 bg-teal-600 text-white px-2 py-1 text-xs font-semibold"
+            >NEW</span
+          >
+          <span
+            class="flex h-28 items-end justify-center pb-1 sm:h-24 sm:items-center sm:pb-0"
+          >
+            <img
+              src="https://cdn3d.iconscout.com/3d/premium/thumb/christmas-tree-3d-icon-png-download-8512577.png"
+              alt=""
+              class="size-16 sm:size-20 object-contain"
+            />
+          </span>
+          <span class="sr-only">Christmas Tree Decoration</span>
+        </button>
+
+        <button
+          id="tab-gift"
+          role="tab"
+          aria-selected="false"
+          aria-controls="product-panel"
+          tabindex="-1"
+          data-product="gift"
+          class="relative flex-1 max-w-44 rounded-lg border-2 border-gray-200 bg-white p-2 sm:p-4 cursor-pointer transition-shadow hover:shadow-xl aria-selected:border-4 aria-selected:border-teal-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+        >
+          <span
+            class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 text-xs font-semibold"
+            >-23%</span
+          >
+          <span
+            class="flex h-28 items-end justify-center pb-1 sm:h-24 sm:items-center sm:pb-0"
+          >
+            <img
+              src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wrapped%20gift/3D/wrapped_gift_3d.png"
+              alt=""
+              class="size-13 sm:size-16 object-contain"
+            />
+          </span>
+          <span class="sr-only">Festive Gift Box</span>
+        </button>
+
+        <button
+          id="tab-cookies"
+          role="tab"
+          aria-selected="false"
+          aria-controls="product-panel"
+          tabindex="-1"
+          data-product="cookies"
+          class="relative flex-1 max-w-44 rounded-lg border-2 border-gray-200 bg-white p-2 sm:p-4 cursor-pointer transition-shadow hover:shadow-xl aria-selected:border-4 aria-selected:border-teal-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700"
+        >
+          <span
+            class="flex h-28 items-end justify-center pb-1 sm:h-24 sm:items-center sm:pb-0"
+          >
+            <img
+              src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cookie/3D/cookie_3d.png"
+              alt=""
+              class="size-13 sm:size-16 object-contain"
+            />
+          </span>
+          <span class="sr-only">Holiday Cookie Tin</span>
+        </button>
+      </div>
+
+      <section
+        id="product-panel"
+        role="tabpanel"
+        aria-labelledby="tab-tree"
+        class="bg-white rounded-lg shadow-lg overflow-hidden"
+      >
+        <div class="grid md:grid-cols-2 gap-6 p-6">
+          <div
+            class="relative bg-gray-50 rounded-lg p-8 min-h-56 flex items-center justify-center"
+          >
+            <span
+              id="product-badge"
+              data-tone="new"
+              class="absolute top-2 left-2 bg-teal-600 data-[tone=sale]:bg-red-500 text-white px-2 py-1 text-xs font-semibold"
+              >NEW</span
+            >
+            <div id="product-visual" class="flex items-center justify-center">
+              <img
+                id="product-image"
+                src="https://cdn3d.iconscout.com/3d/premium/thumb/christmas-tree-3d-icon-png-download-8512577.png"
+                alt="Christmas tree dressed with red and gold baubles, a candy-striped garland, fairy lights and a gold star"
+                class="size-40 object-contain drop-shadow-xl data-compact:scale-80"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-center">
+            <h2
+              id="product-name"
+              class="text-2xl font-bold text-gray-900 mb-2"
+            >
+              Christmas Tree Decoration
+            </h2>
+            <p class="flex items-baseline gap-3 mb-3">
+              <span id="product-price" class="text-3xl font-bold text-gray-900"
+                >$19.99</span
+              >
+              <s
+                id="product-old-price"
+                hidden
+                class="text-lg font-medium text-gray-400"
+                ><span class="sr-only">Was </span
+                ><span id="product-old-amount"></span
+              ></s>
+            </p>
+
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                id="product-stars"
+                role="img"
+                aria-label="Rated 4.5 out of 5"
+                class="flex gap-1 text-xl"
+              >
+                <span data-star class="relative text-gray-200">
+                  <i class="fa-solid fa-star"></i>
+                  <span
+                    class="absolute inset-y-0 left-0 w-full data-[fill=half]:w-1/2 data-[fill=none]:w-0 overflow-hidden whitespace-nowrap text-yellow-400"
+                    ><i class="fa-solid fa-star"></i
+                  ></span>
+                </span>
+                <span data-star class="relative text-gray-200">
+                  <i class="fa-solid fa-star"></i>
+                  <span
+                    class="absolute inset-y-0 left-0 w-full data-[fill=half]:w-1/2 data-[fill=none]:w-0 overflow-hidden whitespace-nowrap text-yellow-400"
+                    ><i class="fa-solid fa-star"></i
+                  ></span>
+                </span>
+                <span data-star class="relative text-gray-200">
+                  <i class="fa-solid fa-star"></i>
+                  <span
+                    class="absolute inset-y-0 left-0 w-full data-[fill=half]:w-1/2 data-[fill=none]:w-0 overflow-hidden whitespace-nowrap text-yellow-400"
+                    ><i class="fa-solid fa-star"></i
+                  ></span>
+                </span>
+                <span data-star class="relative text-gray-200">
+                  <i class="fa-solid fa-star"></i>
+                  <span
+                    class="absolute inset-y-0 left-0 w-full data-[fill=half]:w-1/2 data-[fill=none]:w-0 overflow-hidden whitespace-nowrap text-yellow-400"
+                    ><i class="fa-solid fa-star"></i
+                  ></span>
+                </span>
+                <span data-star class="relative text-gray-200">
+                  <i class="fa-solid fa-star"></i>
+                  <span
+                    data-fill="half"
+                    class="absolute inset-y-0 left-0 w-full data-[fill=half]:w-1/2 data-[fill=none]:w-0 overflow-hidden whitespace-nowrap text-yellow-400"
+                    ><i class="fa-solid fa-star"></i
+                  ></span>
+                </span>
+              </div>
+              <span id="product-reviews" class="text-sm text-gray-500"
+                >128 reviews</span
+              >
+            </div>
+
+            <div class="mb-6">
+              <p
+                id="product-description"
+                class="text-gray-600 text-base leading-relaxed line-clamp-3 data-expanded:line-clamp-none"
+              >
+                Perfect for adding a festive touch to any space, this miniature
+                tree brings the magic of Christmas right into your home. Crafted
+                with care, it's a delightful centerpiece for mantels, desks and
+                windowsills. It comes dressed in red and gold baubles, a
+                candy-striped garland and warm fairy lights, so it's ready to
+                glow the moment it's out of the box.
+              </p>
+              <button
+                id="read-more"
+                aria-expanded="false"
+                aria-controls="product-description"
+                class="mt-1 text-sm font-semibold text-teal-700 hover:underline cursor-pointer"
+              >
+                Read more
+              </button>
+            </div>
+
+            <button
+              id="add-to-cart"
+              class="group bg-teal-600 hover:bg-teal-700 data-added:bg-emerald-600 text-white font-semibold px-6 py-2 rounded-lg flex items-center gap-2 w-fit transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            >
+              <span class="group-data-added:hidden">Add to cart</span>
+              <span class="hidden group-data-added:inline">Added to cart</span>
+              <span class="group-data-added:hidden" aria-hidden="true"
+                ><i class="fa-solid fa-bag-shopping"></i
+              ></span>
+              <span class="hidden group-data-added:inline" aria-hidden="true"
+                ><i class="fa-solid fa-check"></i
+              ></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <p id="cart-status" role="status" class="sr-only"></p>
+    </main>
+
+    <aside
+      id="cart"
+      popover
+      aria-labelledby="cart-title"
+      class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-sm bg-white shadow-2xl translate-x-full open:translate-x-0 starting:open:translate-x-full transition-[translate,display,overlay] transition-discrete duration-300 ease-out backdrop:bg-black/30"
+    >
+      <div class="flex h-full flex-col">
+        <header
+          class="flex items-center justify-between border-b border-gray-100 px-6 py-5"
+        >
+          <h2
+            id="cart-title"
+            tabindex="-1"
+            class="text-lg font-bold text-gray-900 outline-none"
+          >
+            Your cart
+          </h2>
+          <button
+            popovertarget="cart"
+            popovertargetaction="hide"
+            aria-label="Close cart"
+            class="size-9 grid place-items-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </header>
+
+        <ul
+          id="cart-lines"
+          hidden
+          class="flex-1 overflow-y-auto divide-y divide-gray-100 px-6"
+        >
+          <li
+            id="cart-line-prototype"
+            hidden
+            class="flex items-center gap-4 py-4"
+          >
+            <span
+              class="size-16 shrink-0 grid place-items-center rounded-lg bg-gray-50"
+            >
+              <img
+                data-line-image
+                alt=""
+                class="size-12 object-contain data-compact:scale-80"
+              />
+            </span>
+            <div class="min-w-0 flex-1">
+              <p data-line-name class="font-semibold leading-snug text-gray-900"></p>
+              <p data-line-price class="text-sm text-gray-500"></p>
+              <div class="mt-2 flex items-center gap-3">
+                <div class="flex items-center rounded-lg border border-gray-200">
+                  <button
+                    data-action="decrease"
+                    class="size-8 grid place-items-center rounded-l-lg text-xs text-gray-600 hover:bg-gray-50 cursor-pointer"
+                  >
+                    <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                  </button>
+                  <span
+                    data-line-qty
+                    class="w-8 text-center text-sm font-semibold tabular-nums"
+                  ></span>
+                  <button
+                    data-action="increase"
+                    class="size-8 grid place-items-center rounded-r-lg text-xs text-gray-600 hover:bg-gray-50 cursor-pointer"
+                  >
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <button
+                  data-action="remove"
+                  class="size-8 grid place-items-center rounded-lg text-sm text-gray-400 hover:bg-red-50 hover:text-red-500 cursor-pointer"
+                >
+                  <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+            <p
+              data-line-total
+              class="font-semibold text-gray-900 tabular-nums"
+            ></p>
+          </li>
+        </ul>
+
+        <div
+          id="cart-empty"
+          class="flex-1 flex flex-col items-center justify-center gap-3 px-6 text-center"
+        >
+          <span
+            class="size-16 grid place-items-center rounded-full bg-teal-50 text-2xl text-teal-600"
+          >
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          </span>
+          <p class="font-semibold text-gray-900">Your cart is empty</p>
+          <p class="text-sm text-gray-500">
+            Pick something festive from the featured products.
+          </p>
+        </div>
+
+        <div
+          id="cart-done"
+          hidden
+          class="flex-1 flex flex-col items-center justify-center gap-3 px-6 text-center"
+        >
+          <span
+            class="size-16 grid place-items-center rounded-full bg-emerald-50 text-2xl text-emerald-600"
+          >
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </span>
+          <p class="font-semibold text-gray-900">Order placed!</p>
+          <p class="text-sm text-gray-500">
+            Thanks for shopping with us. Your festive goodies are on their way.
+          </p>
+          <button
+            id="keep-shopping"
+            popovertarget="cart"
+            popovertargetaction="hide"
+            class="mt-3 rounded-lg bg-teal-600 px-6 py-2 font-semibold text-white hover:bg-teal-700 transition-colors cursor-pointer"
+          >
+            Keep shopping
+          </button>
+        </div>
+
+        <footer
+          id="cart-footer"
+          hidden
+          class="border-t border-gray-100 px-6 py-5"
+        >
+          <p class="flex items-center justify-between text-gray-600">
+            <span>Subtotal</span>
+            <span
+              id="cart-subtotal"
+              class="text-xl font-bold text-gray-900 tabular-nums"
+            ></span>
+          </p>
+          <p class="mt-1 text-xs text-gray-400">
+            Shipping and taxes calculated at checkout.
+          </p>
+          <button
+            id="checkout"
+            class="mt-4 w-full rounded-lg bg-teal-600 py-3 font-semibold text-white hover:bg-teal-700 transition-colors cursor-pointer"
+          >
+            Checkout
+          </button>
+        </footer>
+      </div>
+    </aside>
+
+    <script>
+      const products = {
+        tree: {
+          name: "Christmas Tree Decoration",
+          price: 19.99,
+          rating: 4.5,
+          reviews: 128,
+          badge: "NEW",
+          image:
+            "https://cdn3d.iconscout.com/3d/premium/thumb/christmas-tree-3d-icon-png-download-8512577.png",
+          alt: "Christmas tree dressed with red and gold baubles, a candy-striped garland, fairy lights and a gold star",
+          description:
+            "Perfect for adding a festive touch to any space, this miniature tree brings the magic of Christmas right into your home. Crafted with care, it's a delightful centerpiece for mantels, desks and windowsills. It comes dressed in red and gold baubles, a candy-striped garland and warm fairy lights, so it's ready to glow the moment it's out of the box.",
+        },
+        gift: {
+          name: "Festive Gift Box",
+          price: 29.99,
+          was: 38.99,
+          rating: 5,
+          reviews: 86,
+          image:
+            "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wrapped%20gift/3D/wrapped_gift_3d.png",
+          alt: "Glossy yellow gift box tied with a red ribbon and bow",
+          compact: true,
+          description:
+            "A ready-to-give surprise wrapped in glossy paper and tied with a satin bow. Inside you'll find a curated mix of seasonal treats: rich hot cocoa, a pine-scented candle and a cozy pair of knitted socks. It's an easy, thoughtful pick for teachers, neighbors and Secret Santa swaps.",
+        },
+        cookies: {
+          name: "Holiday Cookie Tin",
+          price: 12.49,
+          rating: 4,
+          reviews: 54,
+          image:
+            "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cookie/3D/cookie_3d.png",
+          alt: "Round golden cookie studded with chocolate chips",
+          compact: true,
+          description:
+            "A dozen soft-baked chocolate chip cookies made with brown butter, a pinch of sea salt and plenty of dark chocolate. They're baked in small batches the week they ship and packed in a reusable festive tin, ready to set out for guests or leave by the fireplace for Santa.",
+        },
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const money = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format;
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+      const tablist = $("product-tabs");
+      const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+      const panel = $("product-panel");
+      const image = $("product-image");
+      const description = $("product-description");
+      const readMore = $("read-more");
+      const addButton = $("add-to-cart");
+      let current = "tree";
+
+      function updateReadMore() {
+        if (description.hasAttribute("data-expanded")) return;
+        readMore.hidden =
+          description.scrollHeight <= description.clientHeight + 1;
+      }
+
+      function setExpanded(expanded) {
+        description.toggleAttribute("data-expanded", expanded);
+        readMore.setAttribute("aria-expanded", expanded);
+        readMore.textContent = expanded ? "Read less" : "Read more";
+        updateReadMore();
+      }
+
+      function showProduct(id) {
+        const product = products[id];
+        current = id;
+
+        $("product-name").textContent = product.name;
+        $("product-price").textContent = money(product.price);
+        $("product-old-price").hidden = !product.was;
+        if (product.was) $("product-old-amount").textContent = money(product.was);
+
+        const badge = $("product-badge");
+        const off = product.was
+          ? `-${Math.round((1 - product.price / product.was) * 100)}%`
+          : null;
+        badge.hidden = !(product.badge || off);
+        badge.textContent = off ?? product.badge ?? "";
+        badge.dataset.tone = off ? "sale" : "new";
+
+        const stars = $("product-stars");
+        stars.setAttribute("aria-label", `Rated ${product.rating} out of 5`);
+        stars.querySelectorAll("[data-star] > span").forEach((fill, i) => {
+          const amount = product.rating - i;
+          fill.dataset.fill =
+            amount >= 1 ? "full" : amount >= 0.5 ? "half" : "none";
+        });
+        $("product-reviews").textContent = `${product.reviews} reviews`;
+
+        description.textContent = product.description;
+        setExpanded(false);
+
+        image.src = product.image;
+        image.alt = product.alt;
+        image.toggleAttribute("data-compact", !!product.compact);
+        if (!reduceMotion.matches) {
+          $("product-visual").animate(
+            [
+              { opacity: 0, transform: "scale(0.85) rotate(-4deg)" },
+              { opacity: 1, transform: "none" },
+            ],
+            { duration: 350, easing: "cubic-bezier(.2,.8,.3,1.2)" },
+          );
+        }
+
+        delete addButton.dataset.added;
+      }
+
+      function selectTab(tab, focus = false) {
+        tabs.forEach((t) => {
+          const selected = t === tab;
+          t.setAttribute("aria-selected", selected);
+          t.tabIndex = selected ? 0 : -1;
+        });
+        if (focus) tab.focus();
+        panel.setAttribute("aria-labelledby", tab.id);
+        if (tab.dataset.product !== current) showProduct(tab.dataset.product);
+      }
+
+      tabs.forEach((tab) => tab.addEventListener("click", () => selectTab(tab)));
+
+      tablist.addEventListener("keydown", (event) => {
+        const index = tabs.indexOf(document.activeElement);
+        const target = {
+          ArrowRight: index + 1,
+          ArrowLeft: index - 1,
+          Home: 0,
+          End: tabs.length - 1,
+        }[event.key];
+        if (index < 0 || target === undefined) return;
+        event.preventDefault();
+        selectTab(tabs[(target + tabs.length) % tabs.length], true);
+      });
+
+      readMore.addEventListener("click", () =>
+        setExpanded(!description.hasAttribute("data-expanded")),
+      );
+      new ResizeObserver(updateReadMore).observe(description);
+
+      const cart = new Map();
+      const cartDrawer = $("cart");
+      const cartButton = $("cart-button");
+      const cartCount = $("cart-count");
+      const lines = $("cart-lines");
+      const prototype = $("cart-line-prototype");
+      let orderPlaced = false;
+      let addedTimer;
+
+      function lineFor(id) {
+        let line = lines.querySelector(`[data-id="${id}"]`);
+        if (line) return line;
+        const product = products[id];
+        line = prototype.cloneNode(true);
+        line.removeAttribute("id");
+        line.hidden = false;
+        line.dataset.id = id;
+        const lineImage = line.querySelector("[data-line-image]");
+        lineImage.src = product.image;
+        lineImage.toggleAttribute("data-compact", !!product.compact);
+        line.querySelector("[data-line-name]").textContent = product.name;
+        line.querySelector("[data-line-price]").textContent =
+          `${money(product.price)} each`;
+        line
+          .querySelector('[data-action="decrease"]')
+          .setAttribute("aria-label", `Remove one ${product.name}`);
+        line
+          .querySelector('[data-action="increase"]')
+          .setAttribute("aria-label", `Add one more ${product.name}`);
+        line
+          .querySelector('[data-action="remove"]')
+          .setAttribute("aria-label", `Remove ${product.name} from cart`);
+        lines.append(line);
+        return line;
+      }
+
+      function renderCart() {
+        let count = 0;
+        let subtotal = 0;
+
+        lines.querySelectorAll("[data-id]").forEach((line) => {
+          if (!cart.has(line.dataset.id)) line.remove();
+        });
+        cart.forEach((qty, id) => {
+          const line = lineFor(id);
+          line.querySelector("[data-line-qty]").textContent = qty;
+          line.querySelector("[data-line-total]").textContent = money(
+            products[id].price * qty,
+          );
+          count += qty;
+          subtotal += products[id].price * qty;
+        });
+
+        lines.hidden = count === 0;
+        $("cart-footer").hidden = count === 0;
+        $("cart-empty").hidden = count > 0 || orderPlaced;
+        $("cart-done").hidden = count > 0 || !orderPlaced;
+        $("cart-subtotal").textContent = money(subtotal);
+
+        cartCount.hidden = count === 0;
+        cartCount.textContent = count > 99 ? "99+" : count;
+        cartButton.setAttribute(
+          "aria-label",
+          count === 0
+            ? "Cart, empty"
+            : `Cart, ${count} item${count === 1 ? "" : "s"}`,
+        );
+        return count;
+      }
+
+      function flyToCart() {
+        const from = image.getBoundingClientRect();
+        const to = cartButton.getBoundingClientRect();
+        const ghost = image.cloneNode(true);
+        ghost.removeAttribute("id");
+        ghost.removeAttribute("data-compact");
+        ghost.setAttribute("aria-hidden", "true");
+        Object.assign(ghost.style, {
+          position: "fixed",
+          left: `${from.left}px`,
+          top: `${from.top}px`,
+          width: `${from.width}px`,
+          height: `${from.height}px`,
+          margin: 0,
+          zIndex: 50,
+          pointerEvents: "none",
+        });
+        document.body.append(ghost);
+        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        ghost
+          .animate(
+            [
+              { transform: "none", opacity: 1 },
+              {
+                transform: `translate(${dx * 0.6}px, ${dy - 80}px) scale(0.5)`,
+                opacity: 1,
+                offset: 0.6,
+              },
+              { transform: `translate(${dx}px, ${dy}px) scale(0.1)`, opacity: 0.4 },
+            ],
+            { duration: 650, easing: "cubic-bezier(.5,0,.6,1)" },
+          )
+          .finished.then(() => {
+            ghost.remove();
+            bumpCount();
+          });
+      }
+
+      function bumpCount() {
+        cartCount.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.5)" },
+            { transform: "scale(1)" },
+          ],
+          { duration: 300, easing: "ease-out" },
+        );
+      }
+
+      addButton.addEventListener("click", () => {
+        const product = products[current];
+        cart.set(current, (cart.get(current) ?? 0) + 1);
+        orderPlaced = false;
+        const count = renderCart();
+
+        $("cart-status").textContent =
+          `Added ${product.name} to your cart. ${count} item${count === 1 ? "" : "s"} in cart.`;
+
+        addButton.dataset.added = "";
+        clearTimeout(addedTimer);
+        addedTimer = setTimeout(() => delete addButton.dataset.added, 1600);
+
+        if (reduceMotion.matches) bumpCount();
+        else flyToCart();
+      });
+
+      lines.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-action]");
+        if (!button) return;
+        const id = button.closest("[data-id]").dataset.id;
+        const qty = cart.get(id);
+        const action = button.dataset.action;
+
+        if (action === "increase") cart.set(id, qty + 1);
+        else if (action === "decrease" && qty > 1) cart.set(id, qty - 1);
+        else cart.delete(id);
+
+        renderCart();
+        if (!cart.has(id)) $("cart-title").focus();
+      });
+
+      $("checkout").addEventListener("click", () => {
+        cart.clear();
+        orderPlaced = true;
+        renderCart();
+        $("cart-status").textContent = "Order placed. Thanks for shopping!";
+        $("keep-shopping").focus();
+      });
+
+      cartDrawer.addEventListener("toggle", (event) => {
+        if (event.newState === "closed" && orderPlaced) {
+          orderPlaced = false;
+          renderCart();
+        }
+      });
+
+      renderCart();
+      updateReadMore();
+    </script>
+  </body>
+</html>
