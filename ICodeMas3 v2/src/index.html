@@ -42,6 +42,7 @@
         0% {
           transform: translate3d(0, -12vh, 0) rotate(0deg);
         }
+
         100% {
           transform: translate3d(var(--drift), 112vh, 0) rotate(360deg);
         }
@@ -55,11 +56,14 @@
       }
     </style>
   </head>
-  <body class="relative w-screen h-screen flex items-center justify-center bg-[#e55a52]">
+
+  <body
+    class="relative w-screen h-screen flex items-center justify-center bg-[#e55a52]"
+  >
     <div class="snowfall" aria-hidden="true"></div>
 
     <div
-      class="relative z-10 w-11/12 max-w-3xl grid md:grid-cols-2 md:aspect-10/7 overflow-hidden bg-white rounded-xl shadow-xl"
+      class="relative z-10 w-11/12 max-w-3xl grid md:grid-cols-2 md:aspect-10/7 overflow-hidden bg-white rounded-2xl shadow-xl"
     >
       <div class="relative hidden md:block">
         <img
