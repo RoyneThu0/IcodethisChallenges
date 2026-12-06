@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICodeMas#05</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link href="./output.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      body {
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .brand {
+        font-family: "Fraunces", serif;
+      }
+
+      .store-shell {
+        box-shadow: 0 24px 70px rgba(35, 26, 18, 0.22);
+      }
+
+      .promo-bar {
+        background:
+          radial-gradient(circle at 18% 50%, rgba(255, 255, 255, 0.55), transparent 24rem),
+          linear-gradient(135deg, #cfe6d5, #f1d9c7);
+      }
+
+      .bag-button.is-active {
+        border-color: #a8473d;
+        background: #fbf2ef;
+        color: #a8473d;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-dvh flex items-center justify-center bg-cover bg-center px-3 py-6 sm:px-6"
+    style="
+      background-image:
+        linear-gradient(rgba(28, 25, 20, 0.18), rgba(28, 25, 20, 0.18)),
+        url(https://images.unsplash.com/photo-1775217945422-b07400346ef9?w=1600&auto=format&fit=crop&q=85);
+    "
+  >
+    <div class="store-shell w-full max-w-6xl rounded-2xl flex flex-col">
+      <div class="promo-bar min-h-12 flex items-center gap-2 rounded-t-2xl border-b border-white/40 px-3 py-2 sm:px-6">
+        <div aria-hidden="true" class="size-8 shrink-0"></div>
+        <p class="flex-1 text-center text-balance text-xs/5 font-semibold tracking-[0.01em] text-[#6a3b32] sm:text-sm">
+          Use code "XMAS" for a 20% discount at checkout.
+        </p>
+        <button type="button" aria-label="Close promotion" class="size-8 shrink-0 flex items-center justify-center rounded-full text-[#6a3b32] cursor-pointer transition hover:bg-white/50 hover:rotate-90">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="bg-white/95 w-full grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-b-2xl px-4 py-4 sm:px-7 sm:py-5 md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-x-6">
+        <p class="brand text-xl sm:text-2xl font-bold tracking-tight text-[#2f392f]">iCodeMas</p>
+        <div
+          class="col-span-2 row-start-2 min-w-0 flex items-center bg-[#f3f2ee] px-4 py-2.5 rounded-full border border-transparent focus-within:border-[#a8473d]/30 focus-within:bg-white transition md:col-span-1 md:col-start-2 md:row-start-1"
+        >
+          <i class="fa-solid fa-magnifying-glass text-sm text-[#74766e]"></i>
+          <input
+            type="text"
+            placeholder="Search"
+            aria-label="Search"
+            class="w-full min-w-0 bg-transparent outline-none ml-3 text-base text-[#33372f] placeholder:text-[#97988f] sm:text-sm"
+          />
+        </div>
+        <div id="header-actions" class="relative col-start-2 row-start-1 flex items-center justify-end gap-3 text-sm font-medium text-[#53564f] md:col-start-3 md:gap-7">
+          <button
+            id="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="main-nav"
+            aria-expanded="false"
+            class="peer group size-10 flex items-center justify-center rounded-full border border-[#e7e5df] text-[#2f392f] cursor-pointer transition hover:border-[#caa8a1] hover:bg-[#faf7f4] aria-expanded:border-[#caa8a1] aria-expanded:bg-[#faf7f4] md:hidden"
+          >
+            <span class="group-aria-expanded:hidden"><i class="fa-solid fa-bars fa-fw"></i></span>
+            <span class="hidden group-aria-expanded:inline"><i class="fa-solid fa-xmark fa-fw"></i></span>
+          </button>
+          <div
+            id="main-nav"
+            role="radiogroup"
+            aria-label="Main navigation"
+            class="hidden absolute right-0 top-full z-20 mt-3 min-w-44 origin-top-right rounded-xl border border-[#e7e5df] bg-white p-2 shadow-lg transition-[opacity,scale] duration-150 max-md:peer-aria-expanded:block max-md:starting:scale-95 max-md:starting:opacity-0 md:static md:flex md:mt-0 md:min-w-0 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+          >
+            <div class="flex flex-col gap-1 md:flex-row md:items-center md:gap-7">
+              <label class="relative block cursor-pointer rounded-lg px-3 py-2.5 transition-colors after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-[#a8473d] after:transition-transform hover:after:scale-x-100 has-checked:text-[#a8473d] has-checked:after:scale-x-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#a8473d] max-md:after:hidden max-md:hover:bg-[#f3f2ee] max-md:has-checked:bg-[#fbf2ef] max-md:has-focus-visible:outline-offset-0 md:p-0">
+                <input class="sr-only" type="radio" name="main-nav" value="featured" />Featured
+              </label>
+              <label class="relative block cursor-pointer rounded-lg px-3 py-2.5 transition-colors after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-[#a8473d] after:transition-transform hover:after:scale-x-100 has-checked:text-[#a8473d] has-checked:after:scale-x-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#a8473d] max-md:after:hidden max-md:hover:bg-[#f3f2ee] max-md:has-checked:bg-[#fbf2ef] max-md:has-focus-visible:outline-offset-0 md:p-0">
+                <input class="sr-only" type="radio" name="main-nav" value="shop" />Shop
+              </label>
+              <label class="relative block cursor-pointer rounded-lg px-3 py-2.5 transition-colors after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-[#a8473d] after:transition-transform hover:after:scale-x-100 has-checked:text-[#a8473d] has-checked:after:scale-x-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#a8473d] max-md:after:hidden max-md:hover:bg-[#f3f2ee] max-md:has-checked:bg-[#fbf2ef] max-md:has-focus-visible:outline-offset-0 md:p-0">
+                <input class="sr-only" type="radio" name="main-nav" value="faq" />FAQ
+              </label>
+            </div>
+          </div>
+          <button type="button" aria-label="Shopping bag" aria-pressed="false" class="bag-button size-10 shrink-0 flex items-center justify-center rounded-full border border-[#e7e5df] text-[#2f392f] cursor-pointer transition hover:border-[#caa8a1] hover:bg-[#faf7f4]">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      const bagButton = document.querySelector(".bag-button");
+      const menuToggle = document.querySelector("#menu-toggle");
+      const mainNav = document.querySelector("#main-nav");
+      const desktop = matchMedia("(width >= 48rem)");
+
+      const isMenuOpen = () => menuToggle.getAttribute("aria-expanded") === "true";
+
+      const setMenu = (open) => {
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      };
+
+      const closeMenu = ({ restoreFocus = false } = {}) => {
+        if (!isMenuOpen()) return;
+        setMenu(false);
+        if (restoreFocus && !desktop.matches) menuToggle.focus();
+      };
+
+      bagButton.addEventListener("click", () => {
+        const isActive = bagButton.classList.toggle("is-active");
+        bagButton.setAttribute("aria-pressed", String(isActive));
+      });
+
+      menuToggle.addEventListener("click", () => setMenu(!isMenuOpen()));
+
+      mainNav.addEventListener("click", (event) => {
+        if (event.target.matches("input")) closeMenu({ restoreFocus: event.detail === 0 });
+      });
+
+      mainNav.addEventListener("change", () => closeMenu({ restoreFocus: mainNav.contains(document.activeElement) }));
+
+      document.addEventListener("click", (event) => {
+        if (!menuToggle.contains(event.target) && !mainNav.contains(event.target)) closeMenu();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu({ restoreFocus: true });
+      });
+
+      desktop.addEventListener("change", () => closeMenu());
+    </script>
+  </body>
+</html>
