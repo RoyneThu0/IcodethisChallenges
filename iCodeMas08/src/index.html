@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="en" class="[scrollbar-gutter:stable] has-[#cart[data-open]]:overflow-hidden sm:text-sm">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICodeMas#08</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="min-h-dvh bg-white text-gray-900 antialiased">
+    <header id="site-header" class="sticky top-0 z-30 border-b border-gray-200 bg-white">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6 md:h-16 md:flex-nowrap md:gap-x-8 md:py-0">
+        <a href="#" class="rounded-md text-2xl font-bold tracking-tight text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">iCodeMas</a>
+        <label class="order-last flex w-full items-center gap-3 rounded-full border border-transparent bg-gray-100 px-4 py-2.5 transition-colors focus-within:border-blue-600 focus-within:bg-white md:order-none md:w-auto md:max-w-xs md:flex-1">
+          <i class="fa-solid fa-magnifying-glass text-gray-500"></i>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search"
+            aria-label="Search products"
+            autocomplete="off"
+            class="w-full min-w-0 bg-transparent text-base text-gray-900 outline-none placeholder:text-gray-500 sm:text-sm"
+          />
+        </label>
+        <div id="header-actions" class="relative ml-auto flex items-center gap-2 md:gap-8">
+          <button
+            id="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="main-nav"
+            aria-expanded="false"
+            class="peer group grid size-10 cursor-pointer place-items-center rounded-full border border-gray-200 text-gray-700 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-expanded:bg-gray-100 md:hidden"
+          >
+            <span class="group-aria-expanded:hidden"><i class="fa-solid fa-bars fa-fw"></i></span>
+            <span class="hidden group-aria-expanded:inline"><i class="fa-solid fa-xmark fa-fw"></i></span>
+          </button>
+          <div
+            id="main-nav"
+            role="radiogroup"
+            aria-label="Main navigation"
+            class="absolute top-full right-0 z-20 mt-3 hidden min-w-44 origin-top-right rounded-xl border border-gray-200 bg-white p-2 shadow-lg transition-[opacity,scale] duration-150 max-md:peer-aria-expanded:block max-md:starting:scale-95 max-md:starting:opacity-0 md:static md:mt-0 md:flex md:min-w-0 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+          >
+            <div class="flex flex-col gap-1 md:flex-row md:items-center md:gap-8">
+              <label class="relative block cursor-pointer rounded-lg px-3 py-2.5 text-base font-medium text-gray-700 transition-colors after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-blue-600 after:transition-transform hover:text-gray-900 hover:after:scale-x-100 has-checked:text-blue-600 has-checked:after:scale-x-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-blue-600 max-md:after:hidden max-md:hover:bg-gray-100 max-md:has-checked:bg-blue-50 max-md:has-focus-visible:outline-offset-0 md:p-0">
+                <input class="sr-only" type="radio" name="main-nav" value="featured" />Featured
+              </label>
+              <label class="relative block cursor-pointer rounded-lg px-3 py-2.5 text-base font-medium text-gray-700 transition-colors after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-blue-600 after:transition-transform hover:text-gray-900 hover:after:scale-x-100 has-checked:text-blue-600 has-checked:after:scale-x-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-blue-600 max-md:after:hidden max-md:hover:bg-gray-100 max-md:has-checked:bg-blue-50 max-md:has-focus-visible:outline-offset-0 md:p-0">
+                <input class="sr-only" type="radio" name="main-nav" value="shop" checked />Shop
+              </label>
+              <label class="relative block cursor-pointer rounded-lg px-3 py-2.5 text-base font-medium text-gray-700 transition-colors after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-blue-600 after:transition-transform hover:text-gray-900 hover:after:scale-x-100 has-checked:text-blue-600 has-checked:after:scale-x-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-blue-600 max-md:after:hidden max-md:hover:bg-gray-100 max-md:has-checked:bg-blue-50 max-md:has-focus-visible:outline-offset-0 md:p-0">
+                <input class="sr-only" type="radio" name="main-nav" value="faq" />FAQ
+              </label>
+            </div>
+          </div>
+          <button
+            id="cart-toggle"
+            type="button"
+            aria-label="Cart, 2 items"
+            aria-controls="cart"
+            aria-expanded="true"
+            class="relative grid size-10 cursor-pointer place-items-center rounded-full text-lg text-gray-900 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-expanded:bg-gray-100 aria-expanded:text-blue-600"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="cart-count" aria-hidden="true" class="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1 text-xs font-bold text-white ring-2 ring-white">2</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main inert class="mx-auto grid max-w-7xl gap-y-4 px-4 py-6 sm:px-6 lg:grid-cols-4 lg:gap-x-10 lg:py-10">
+      <h1 class="sr-only">iCodeMas Christmas shop</h1>
+      <div class="flex h-10 items-center gap-3 lg:col-span-3 lg:col-start-2 lg:row-start-1">
+        <button
+          id="filters-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="filters"
+          class="flex h-10 cursor-pointer items-center gap-2 rounded-full border border-gray-200 px-4 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-expanded:border-gray-900 aria-expanded:bg-gray-900 aria-expanded:text-white lg:hidden"
+        >
+          <i class="fa-solid fa-sliders"></i>
+          <span>Filters</span>
+          <span id="filters-count" hidden class="grid h-5 min-w-5 place-items-center rounded-full bg-blue-600 px-1 text-xs font-bold text-white">0</span>
+        </button>
+        <p id="results-count" role="status" class="text-sm text-gray-500">12 products</p>
+      </div>
+
+      <aside
+        id="filters"
+        aria-labelledby="filters-heading"
+        class="group/filters max-lg:hidden max-lg:rounded-3xl max-lg:border max-lg:border-gray-200 max-lg:p-5 max-lg:data-open:block lg:sticky lg:top-26 lg:col-start-1 lg:row-start-2 lg:self-start"
+      >
+        <div class="flex items-center justify-between max-lg:hidden max-lg:group-has-checked/filters:mb-4 max-lg:group-has-checked/filters:flex">
+          <h2 id="filters-heading" class="text-xl font-semibold text-gray-900 max-lg:sr-only">Filters</h2>
+          <button
+            type="button"
+            data-clear-filters
+            class="invisible ml-auto cursor-pointer rounded-md text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 group-has-checked/filters:visible"
+          >
+            Clear all
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:mt-6 lg:grid-cols-1 lg:gap-8">
+          <fieldset>
+            <legend class="font-medium text-gray-900">Category</legend>
+            <div class="mt-3 space-y-1">
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="category" value="cookies" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                Cookies
+              </label>
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="category" value="candies" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                Candies
+              </label>
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="category" value="ornaments" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                Ornaments
+              </label>
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="category" value="accessories" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                Accessories
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="font-medium text-gray-900">Colors</legend>
+            <div class="mt-3 space-y-1">
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="color" value="red" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                Red
+              </label>
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="color" value="white" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                White
+              </label>
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="color" value="green" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                Green
+              </label>
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="color" value="brown" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                Brown
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="font-medium text-gray-900">Size</legend>
+            <div class="mt-3 space-y-1">
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="size" value="small" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                Small
+              </label>
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="size" value="medium" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                Medium
+              </label>
+              <label class="group/option flex cursor-pointer items-center gap-3 py-1 text-gray-600 transition-colors hover:text-gray-900 has-checked:text-gray-900">
+                <span class="relative grid size-5 shrink-0 place-items-center">
+                  <input type="checkbox" name="size" value="large" class="peer absolute inset-0 cursor-pointer appearance-none rounded-md border border-gray-300 bg-white transition-colors group-hover/option:border-gray-400 checked:border-blue-600 checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" />
+                  <i class="fa-solid fa-check pointer-events-none relative text-xs text-white opacity-0 transition-opacity peer-checked:opacity-100"></i>
+                </span>
+                Large
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </aside>
+
+      <section aria-label="Products" class="lg:col-span-3 lg:col-start-2 lg:row-start-2">
+        <ul id="products" class="grid grid-cols-2 gap-x-2 gap-y-4 sm:grid-cols-3 sm:gap-x-3 md:grid-cols-4">
+          <li
+            data-category="ornaments"
+            data-color="green"
+            data-size="medium"
+            data-price="19.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://file.aiquickdraw.com/imgcompressed/img/compressed_cdd7d9dd67f8abe640918f8851f92782.webp"
+                alt="Christmas Tree Decoration"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <span class="absolute top-3 left-3 rounded-md bg-blue-600 px-2 py-1 text-xs font-bold text-white">NEW!</span>
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-1" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Christmas Tree Decoration</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$19.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="true"
+              aria-describedby="product-1"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="accessories"
+            data-color="white red"
+            data-size="medium"
+            data-price="9.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://cdn3d.iconscout.com/3d/premium/thumb/gift-box-3d-icon-png-download-3286985.png"
+                alt="Gift Box"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <span class="absolute top-3 right-3 rounded-md bg-red-600 px-2 py-1 text-xs font-bold text-white">-23%</span>
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-2" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Gift Box</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm sm:text-base">
+                  <span class="font-semibold text-red-600">$9.99</span>
+                  <s class="text-gray-400"><span class="sr-only">was </span>$12.99</s>
+                </p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-describedby="product-2"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="cookies"
+            data-color="brown"
+            data-size="small"
+            data-price="12.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://png.pngtree.com/png-clipart/20230502/original/pngtree-gingerbread-man-cookie-christmas-3d-png-image_9132944.png"
+                alt="Gingerbread Man Cookie"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-3" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Gingerbread Man Cookie</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$12.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="true"
+              aria-describedby="product-3"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="ornaments"
+            data-color="white"
+            data-size="small"
+            data-price="4.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://media.istockphoto.com/id/511668251/photo/icy-snowflake-icon-isolated-on-white-background.jpg?s=612x612&w=0&k=20&c=PSkfQJIXlTeEEPwHRJQGMefYWb8va-1TZgOOo30CP9w="
+                alt="Snowflake Decoration"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-4" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Snowflake Decoration</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$4.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-describedby="product-4"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="cookies"
+            data-color="brown"
+            data-size="small"
+            data-price="12.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://png.pngtree.com/png-vector/20241203/ourmid/pngtree-star-shaped-frosted-cookie-png-image_14552728.png"
+                alt="Star-shaped Cookie"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-5" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Star-shaped Cookie</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$12.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-describedby="product-5"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="accessories"
+            data-color="red white"
+            data-size="large"
+            data-price="39.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://cdn3d.iconscout.com/3d/premium/thumb/santa-hat-3d-icon-png-download-5602774.png"
+                alt="Santa&#39;s Hat"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-6" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Santa's Hat</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$39.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-describedby="product-6"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="candies"
+            data-color="red white"
+            data-size="small"
+            data-price="8.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://static.vecteezy.com/system/resources/previews/012/073/236/non_2x/3d-rendering-candy-cane-isolated-on-transparent-background-png.png"
+                alt="Candy Cane"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-7" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Candy Cane</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$8.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-describedby="product-7"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="ornaments"
+            data-color="white"
+            data-size="medium"
+            data-price="39.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://png.pngtree.com/png-vector/20231019/ourmid/pngtree-3d-cute-snowman-png-image_10273499.png"
+                alt="Snowman Decoration"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-8" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Snowman Decoration</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$39.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-describedby="product-8"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="ornaments"
+            data-color="red white"
+            data-size="small"
+            data-price="4.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://cdn3d.iconscout.com/3d/premium/thumb/christmas-ball-3d-icon-png-download-3345670.png"
+                alt="Christmas Ball"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-9" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Christmas Ball</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$4.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-describedby="product-9"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="accessories"
+            data-color="red"
+            data-size="medium"
+            data-price="29.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://png.pngtree.com/png-clipart/20231019/original/pngtree-3d-rendering-christmas-stockings-illustration-png-image_13360994.png"
+                alt="Christmas Red Socks"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-10" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Christmas Red Socks</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$29.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-describedby="product-10"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="accessories"
+            data-color="red"
+            data-size="small"
+            data-price="3.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://static.vecteezy.com/system/resources/thumbnails/074/145/652/small/minimal-red-bow-icon-elegant-3d-gift-ribbon-knot-silk-satin-cloth-luxury-premium-ecommerce-discount-promotion-packaging-wrapping-accessory-valentine-christmas-new-year-holiday-3d-illustration-png.png"
+                alt="Red Ribbon"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-11" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Red Ribbon</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$3.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-describedby="product-11"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+
+          <li
+            data-category="cookies"
+            data-color="brown green"
+            data-size="medium"
+            data-price="13.99"
+            class="group/card relative rounded-3xl p-2 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-gray-900/10 active:scale-98 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-600"
+          >
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-gray-100">
+              <img
+                src="https://png.pngtree.com/png-clipart/20250117/original/pngtree-merry-christmas-cookies-transparent-background-image-png-image_19914165.png"
+                alt="Christmas Tree Cookie"
+                class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply transition-transform duration-300 group-hover/card:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100 group-has-focus-visible/card:opacity-100 pointer-coarse:items-end pointer-coarse:justify-end pointer-coarse:bg-transparent pointer-coarse:p-2 pointer-coarse:opacity-100"
+              >
+                <span
+                  class="grid place-items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-colors group-hover/card:bg-gray-100 group-has-aria-pressed/card:bg-blue-600 group-has-aria-pressed/card:text-white group-has-aria-pressed/card:group-hover/card:bg-blue-700 pointer-coarse:size-11 pointer-coarse:p-0 pointer-coarse:shadow-md"
+                >
+                  <span class="flex items-center justify-center gap-2 group-has-aria-pressed/card:hidden">
+                    <span class="pointer-coarse:hidden">Add to cart</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                  </span>
+                  <span class="hidden items-center justify-center gap-2 group-has-aria-pressed/card:flex">
+                    <span class="pointer-coarse:hidden">Added to cart</span>
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-3 px-1">
+              <h3 id="product-12" class="text-sm font-semibold text-gray-900 transition-colors group-hover/card:text-blue-600 sm:text-base">Christmas Tree Cookie</h3>
+              <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <p class="text-sm text-gray-600 sm:text-base">$13.99</p>
+                <span class="hidden items-center gap-1 text-xs font-semibold text-blue-600 group-has-aria-pressed/card:flex">
+                  <i class="fa-solid fa-circle-check"></i> In cart
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              aria-pressed="false"
+              aria-describedby="product-12"
+              class="absolute inset-0 cursor-pointer rounded-3xl outline-none"
+            >
+              <span class="sr-only">Add to cart</span>
+            </button>
+          </li>
+        </ul>
+
+        <div id="empty-state" hidden class="flex flex-col items-center rounded-3xl bg-gray-50 px-6 py-16 text-center">
+          <span class="grid size-14 place-items-center rounded-full bg-white text-2xl text-blue-600 shadow-sm">
+            <i class="fa-solid fa-snowflake"></i>
+          </span>
+          <h2 class="mt-4 text-base font-semibold text-gray-900">No products found</h2>
+          <p class="mt-1 text-sm text-gray-500">Try another search, or remove a filter.</p>
+          <button
+            type="button"
+            data-clear-filters
+            class="mt-5 cursor-pointer rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Show all products
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="cart-backdrop"
+      data-open
+      class="invisible fixed inset-x-0 top-(--header-height) bottom-0 z-20 bg-gray-950/50 opacity-0 transition-[opacity,visibility] duration-300 data-open:visible data-open:opacity-100"
+    ></div>
+
+    <aside
+      id="cart"
+      data-open
+      aria-labelledby="cart-heading"
+      class="invisible fixed top-(--header-height) right-0 bottom-0 z-20 flex w-full translate-x-full flex-col bg-white shadow-2xl transition-[translate,visibility] duration-300 ease-out data-open:visible data-open:translate-x-0 sm:max-w-sm sm:border-l sm:border-gray-200"
+    >
+      <div class="flex items-center justify-between px-6 pt-5">
+        <h2 id="cart-heading" class="text-base font-semibold text-gray-900">Your cart</h2>
+        <button
+          id="cart-close"
+          type="button"
+          data-close-cart
+          aria-label="Close cart"
+          class="grid size-9 cursor-pointer place-items-center rounded-full text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          <i class="fa-solid fa-xmark fa-fw"></i>
+        </button>
+      </div>
+
+      <ul id="cart-items" aria-label="Cart items" class="min-h-0 flex-1 overflow-y-auto px-6">
+        <li id="cart-line-prototype" hidden class="flex gap-4 border-b border-gray-200 py-5">
+          <div class="relative size-16 shrink-0 overflow-hidden rounded-xl bg-gray-100">
+            <img data-line-image alt="" class="absolute inset-0 m-auto size-3/4 object-contain mix-blend-multiply" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 data-line-name class="truncate font-medium text-gray-900"></h3>
+            <p data-line-price class="mt-1 text-sm text-gray-500"></p>
+            <div class="mt-3 inline-flex items-center rounded-lg border border-gray-200">
+              <button
+                type="button"
+                data-step="-1"
+                class="grid size-8 cursor-pointer place-items-center rounded-l-lg text-xs text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-blue-600"
+              >
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <output data-line-qty class="grid h-8 w-9 place-items-center border-x border-gray-200 text-sm font-medium text-gray-900 tabular-nums">1</output>
+              <button
+                type="button"
+                data-step="1"
+                class="grid size-8 cursor-pointer place-items-center rounded-r-lg text-xs text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-blue-600"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <div id="cart-empty" hidden class="flex flex-1 flex-col items-center justify-center px-6 text-center">
+        <span class="grid size-14 place-items-center rounded-full bg-gray-100 text-2xl text-gray-400">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </span>
+        <p class="mt-4 font-semibold text-gray-900">Your cart is empty</p>
+        <p class="mt-1 text-sm text-gray-500">Pick something from the shop to add it here.</p>
+        <button
+          type="button"
+          data-close-cart
+          class="mt-5 cursor-pointer rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          Continue shopping
+        </button>
+      </div>
+
+      <div id="cart-footer" class="border-t border-gray-200">
+        <p class="flex items-center justify-between border-b border-gray-200 px-6 py-5 text-gray-900">
+          <span class="font-semibold">Subtotal</span>
+          <span id="cart-subtotal" role="status" class="text-lg font-bold tabular-nums">$45.97</span>
+        </p>
+        <div class="p-6">
+          <button
+            type="button"
+            class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-blue-600 font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Proceed to checkout
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <script>
+      const header = document.querySelector("#site-header");
+      const main = document.querySelector("main");
+      const searchInput = document.querySelector("#search");
+      const menuToggle = document.querySelector("#menu-toggle");
+      const mainNav = document.querySelector("#main-nav");
+      const productList = document.querySelector("#products");
+      const products = [...productList.children];
+      const filters = document.querySelector("#filters");
+      const filtersToggle = document.querySelector("#filters-toggle");
+      const filtersCount = document.querySelector("#filters-count");
+      const resultsCount = document.querySelector("#results-count");
+      const emptyState = document.querySelector("#empty-state");
+      const cartToggle = document.querySelector("#cart-toggle");
+      const cartCount = document.querySelector("#cart-count");
+      const cartPanel = document.querySelector("#cart");
+      const cartBackdrop = document.querySelector("#cart-backdrop");
+      const cartClose = document.querySelector("#cart-close");
+      const cartList = document.querySelector("#cart-items");
+      const cartLinePrototype = document.querySelector("#cart-line-prototype");
+      const cartEmpty = document.querySelector("#cart-empty");
+      const cartFooter = document.querySelector("#cart-footer");
+      const cartSubtotal = document.querySelector("#cart-subtotal");
+      const filterGroups = ["category", "color", "size"];
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      const desktop = matchMedia("(width >= 48rem)");
+      const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+      const catalog = new Map(
+        products.map((product) => {
+          const heading = product.querySelector("h3");
+          product.style.viewTransitionName = heading.id;
+          return [
+            heading.id,
+            {
+              name: heading.textContent,
+              cents: Math.round(Number(product.dataset.price) * 100),
+              image: product.querySelector("img").src,
+              button: product.querySelector("button[aria-pressed]"),
+            },
+          ];
+        }),
+      );
+      const cart = new Map([
+        ["product-3", 2],
+        ["product-1", 1],
+      ]);
+      const cartLines = new Map();
+
+      const syncHeaderHeight = () => {
+        document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+      };
+
+      const createCartLine = (id) => {
+        const { name, cents, image } = catalog.get(id);
+        const line = cartLinePrototype.cloneNode(true);
+        line.removeAttribute("id");
+        line.hidden = false;
+        line.dataset.id = id;
+        line.querySelector("[data-line-image]").src = image;
+        line.querySelector("[data-line-name]").textContent = name;
+        line.querySelector("[data-line-price]").textContent = money.format(cents / 100);
+        line.querySelector("[data-line-qty]").setAttribute("aria-label", `${name} quantity`);
+        line.querySelector('[data-step="-1"]').setAttribute("aria-label", `Decrease ${name} quantity`);
+        line.querySelector('[data-step="1"]').setAttribute("aria-label", `Increase ${name} quantity`);
+        return line;
+      };
+
+      const renderCart = () => {
+        cartLines.forEach((line, id) => {
+          if (cart.has(id)) return;
+          line.remove();
+          cartLines.delete(id);
+        });
+
+        let subtotal = 0;
+        cart.forEach((quantity, id) => {
+          if (!cartLines.has(id)) {
+            cartLines.set(id, createCartLine(id));
+            cartList.append(cartLines.get(id));
+          }
+          cartLines.get(id).querySelector("[data-line-qty]").textContent = quantity;
+          subtotal += catalog.get(id).cents * quantity;
+        });
+
+        catalog.forEach(({ button }, id) => button.setAttribute("aria-pressed", String(cart.has(id))));
+
+        const lineCount = cart.size;
+        cartCount.textContent = lineCount;
+        cartCount.hidden = lineCount === 0;
+        cartToggle.setAttribute("aria-label", `Cart, ${lineCount} ${lineCount === 1 ? "item" : "items"}`);
+        cartSubtotal.textContent = money.format(subtotal / 100);
+        cartList.hidden = lineCount === 0;
+        cartFooter.hidden = lineCount === 0;
+        cartEmpty.hidden = lineCount > 0;
+      };
+
+      const bumpCartCount = () => {
+        if (reduceMotion.matches) return;
+        cartCount.animate([{ transform: "scale(1)" }, { transform: "scale(1.35)" }, { transform: "scale(1)" }], {
+          duration: 300,
+          easing: "ease-out",
+        });
+      };
+
+      const isCartOpen = () => cartToggle.getAttribute("aria-expanded") === "true";
+
+      const setCartOpen = (open) => {
+        cartToggle.setAttribute("aria-expanded", String(open));
+        cartPanel.toggleAttribute("data-open", open);
+        cartBackdrop.toggleAttribute("data-open", open);
+        cartPanel.inert = !open;
+        main.inert = open;
+        if (open) cartClose.focus();
+        else if (cartPanel.contains(document.activeElement)) cartToggle.focus();
+      };
+
+      const applyFilters = () => {
+        const query = searchInput.value.trim().toLowerCase();
+        const selected = filterGroups.map((group) =>
+          [...filters.querySelectorAll(`input[name="${group}"]:checked`)].map((input) => input.value),
+        );
+        let shown = 0;
+
+        products.forEach((product) => {
+          const matches =
+            catalog.get(product.querySelector("h3").id).name.toLowerCase().includes(query) &&
+            filterGroups.every((group, index) => {
+              const values = product.dataset[group].split(" ");
+              return selected[index].length === 0 || selected[index].some((value) => values.includes(value));
+            });
+          product.hidden = !matches;
+          if (matches) shown += 1;
+        });
+
+        const active = selected.flat().length;
+        filtersCount.textContent = active;
+        filtersCount.hidden = active === 0;
+        emptyState.hidden = shown > 0;
+        resultsCount.textContent =
+          active === 0 && !query ? `${products.length} products` : `${shown} of ${products.length} products`;
+      };
+
+      const animate = (update) => {
+        if (!document.startViewTransition || reduceMotion.matches) return update();
+        document.startViewTransition(update);
+      };
+
+      const isMenuOpen = () => menuToggle.getAttribute("aria-expanded") === "true";
+
+      const setMenu = (open) => {
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      };
+
+      const closeMenu = ({ restoreFocus = false } = {}) => {
+        if (!isMenuOpen()) return;
+        setMenu(false);
+        if (restoreFocus && !desktop.matches) menuToggle.focus();
+      };
+
+      productList.addEventListener("click", (event) => {
+        const button = event.target.closest("button[aria-pressed]");
+        if (!button) return;
+        const id = button.getAttribute("aria-describedby");
+        if (cart.has(id)) cart.delete(id);
+        else cart.set(id, 1);
+        renderCart();
+        if (cart.has(id)) bumpCartCount();
+      });
+
+      cartList.addEventListener("click", (event) => {
+        const step = event.target.closest("[data-step]");
+        if (!step) return;
+        const id = step.closest("li").dataset.id;
+        const quantity = cart.get(id) + Number(step.dataset.step);
+
+        if (quantity > 0) {
+          cart.set(id, quantity);
+          renderCart();
+          return;
+        }
+
+        const ids = [...cart.keys()];
+        const neighbour = ids[ids.indexOf(id) + 1] ?? ids[ids.indexOf(id) - 1];
+        cart.delete(id);
+        renderCart();
+        (neighbour ? cartLines.get(neighbour).querySelector("[data-step]") : cartEmpty.querySelector("button")).focus();
+      });
+
+      cartToggle.addEventListener("click", () => setCartOpen(!isCartOpen()));
+      cartBackdrop.addEventListener("click", () => setCartOpen(false));
+
+      searchInput.addEventListener("input", applyFilters);
+      filters.addEventListener("change", () => animate(applyFilters));
+
+      filtersToggle.addEventListener("click", () => {
+        const open = filtersToggle.getAttribute("aria-expanded") !== "true";
+        filtersToggle.setAttribute("aria-expanded", String(open));
+        filters.toggleAttribute("data-open", open);
+      });
+
+      menuToggle.addEventListener("click", () => setMenu(!isMenuOpen()));
+
+      mainNav.addEventListener("click", (event) => {
+        if (event.target.matches("input")) closeMenu({ restoreFocus: event.detail === 0 });
+      });
+
+      mainNav.addEventListener("change", () => closeMenu({ restoreFocus: mainNav.contains(document.activeElement) }));
+
+      document.addEventListener("click", (event) => {
+        if (!menuToggle.contains(event.target) && !mainNav.contains(event.target)) closeMenu();
+        if (event.target.closest("[data-close-cart]")) setCartOpen(false);
+        if (!event.target.closest("[data-clear-filters]")) return;
+        filters.querySelectorAll("input:checked").forEach((input) => {
+          input.checked = false;
+        });
+        searchInput.value = "";
+        animate(applyFilters);
+        (filters.getClientRects().length ? filters.querySelector("input") : filtersToggle).focus();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        if (isMenuOpen()) closeMenu({ restoreFocus: true });
+        else if (isCartOpen()) setCartOpen(false);
+      });
+
+      desktop.addEventListener("change", () => closeMenu());
+
+      syncHeaderHeight();
+      new ResizeObserver(syncHeaderHeight).observe(header);
+      renderCart();
+      applyFilters();
+    </script>
+  </body>
+</html>
