@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" class="sm:text-sm">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICodeMas#09</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="min-h-dvh bg-white text-gray-900 antialiased">
+    <main class="grid min-h-dvh place-items-center px-4 py-10">
+      <h1 class="sr-only">Sort products</h1>
+      <div id="sort" class="relative w-full max-w-xs">
+        <button
+          id="sort-trigger"
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="sort-options"
+          aria-labelledby="sort-by sort-value"
+          class="peer group flex h-12 w-full cursor-pointer items-center gap-2 rounded-full bg-gray-100 pr-5 pl-6 text-left text-base font-medium text-gray-900 shadow-sm ring-1 ring-gray-900/5 transition-colors select-none hover:bg-gray-200/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 aria-expanded:bg-gray-200/70"
+        >
+          <span id="sort-by" class="shrink-0 text-gray-500">Sort by</span>
+          <span id="sort-value" class="truncate">Most recent</span>
+          <i class="fa-solid fa-chevron-down ml-auto text-xs text-gray-500 transition-transform duration-200 group-aria-expanded:rotate-180" aria-hidden="true"></i>
+        </button>
+
+        <ul
+          id="sort-options"
+          role="listbox"
+          aria-labelledby="sort-by"
+          class="absolute inset-x-0 top-full z-10 mt-2 hidden origin-top -translate-y-1 scale-98 rounded-2xl border border-gray-200 bg-white p-1.5 opacity-0 shadow-xl shadow-gray-900/10 transition-[display,opacity,translate,scale] transition-discrete duration-150 ease-out peer-aria-expanded:block peer-aria-expanded:translate-y-0 peer-aria-expanded:scale-100 peer-aria-expanded:opacity-100 starting:-translate-y-1 starting:scale-98 starting:opacity-0"
+        >
+          <li
+            role="option"
+            tabindex="-1"
+            aria-selected="true"
+            data-value="Most recent"
+            class="group/option flex cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-base text-gray-700 outline-none select-none hover:bg-gray-100 focus:bg-gray-100 aria-selected:font-semibold aria-selected:text-gray-900"
+          >
+            <i class="fa-solid fa-clock fa-fw text-gray-400 group-aria-selected/option:text-blue-600" aria-hidden="true"></i>
+            Most recent
+            <i class="fa-solid fa-check invisible ml-auto text-blue-600 group-aria-selected/option:visible" aria-hidden="true"></i>
+          </li>
+          <li
+            role="option"
+            tabindex="-1"
+            aria-selected="false"
+            data-value="Recommended"
+            class="group/option flex cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-base text-gray-700 outline-none select-none hover:bg-gray-100 focus:bg-gray-100 aria-selected:font-semibold aria-selected:text-gray-900"
+          >
+            <i class="fa-solid fa-thumbs-up fa-fw text-gray-400 group-aria-selected/option:text-blue-600" aria-hidden="true"></i>
+            Recommended
+            <i class="fa-solid fa-check invisible ml-auto text-blue-600 group-aria-selected/option:visible" aria-hidden="true"></i>
+          </li>
+          <li
+            role="option"
+            tabindex="-1"
+            aria-selected="false"
+            data-value="Popular"
+            class="group/option flex cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-base text-gray-700 outline-none select-none hover:bg-gray-100 focus:bg-gray-100 aria-selected:font-semibold aria-selected:text-gray-900"
+          >
+            <i class="fa-solid fa-fire fa-fw text-gray-400 group-aria-selected/option:text-blue-600" aria-hidden="true"></i>
+            Popular
+            <i class="fa-solid fa-check invisible ml-auto text-blue-600 group-aria-selected/option:visible" aria-hidden="true"></i>
+          </li>
+          <li
+            role="option"
+            tabindex="-1"
+            aria-selected="false"
+            data-value="Price low to high"
+            class="group/option flex cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-base text-gray-700 outline-none select-none hover:bg-gray-100 focus:bg-gray-100 aria-selected:font-semibold aria-selected:text-gray-900"
+          >
+            <i class="fa-solid fa-arrow-up-short-wide fa-fw text-gray-400 group-aria-selected/option:text-blue-600" aria-hidden="true"></i>
+            Price low to high
+            <i class="fa-solid fa-check invisible ml-auto text-blue-600 group-aria-selected/option:visible" aria-hidden="true"></i>
+          </li>
+          <li
+            role="option"
+            tabindex="-1"
+            aria-selected="false"
+            data-value="Price high to low"
+            class="group/option flex cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-base text-gray-700 outline-none select-none hover:bg-gray-100 focus:bg-gray-100 aria-selected:font-semibold aria-selected:text-gray-900"
+          >
+            <i class="fa-solid fa-arrow-down-wide-short fa-fw text-gray-400 group-aria-selected/option:text-blue-600" aria-hidden="true"></i>
+            Price high to low
+            <i class="fa-solid fa-check invisible ml-auto text-blue-600 group-aria-selected/option:visible" aria-hidden="true"></i>
+          </li>
+          <li
+            role="option"
+            tabindex="-1"
+            aria-selected="false"
+            data-value="Sales"
+            class="group/option flex cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-base text-gray-700 outline-none select-none hover:bg-gray-100 focus:bg-gray-100 aria-selected:font-semibold aria-selected:text-gray-900"
+          >
+            <i class="fa-solid fa-tag fa-fw text-gray-400 group-aria-selected/option:text-blue-600" aria-hidden="true"></i>
+            Sales
+            <i class="fa-solid fa-check invisible ml-auto text-blue-600 group-aria-selected/option:visible" aria-hidden="true"></i>
+          </li>
+        </ul>
+      </div>
+    </main>
+    <script>
+      const sort = document.querySelector("#sort");
+      const trigger = document.querySelector("#sort-trigger");
+      const listbox = document.querySelector("#sort-options");
+      const sortValue = document.querySelector("#sort-value");
+      const options = [...listbox.querySelectorAll('[role="option"]')];
+
+      const isOpen = () => trigger.getAttribute("aria-expanded") === "true";
+      const selectedOption = () => options.find((option) => option.getAttribute("aria-selected") === "true");
+
+      const open = (target = selectedOption()) => {
+        trigger.setAttribute("aria-expanded", "true");
+        target.focus();
+      };
+
+      const close = ({ restoreFocus = false } = {}) => {
+        if (!isOpen()) return;
+        trigger.setAttribute("aria-expanded", "false");
+        if (restoreFocus) trigger.focus();
+      };
+
+      const select = (option) => {
+        options.forEach((item) => item.setAttribute("aria-selected", String(item === option)));
+        sortValue.textContent = option.dataset.value;
+        close({ restoreFocus: true });
+      };
+
+      trigger.addEventListener("click", () => (isOpen() ? close() : open()));
+
+      trigger.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        event.preventDefault();
+        open();
+      });
+
+      listbox.addEventListener("keydown", (event) => {
+        const index = options.indexOf(document.activeElement);
+        const moves = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 };
+
+        if (event.key in moves) {
+          event.preventDefault();
+          options[(moves[event.key] + options.length) % options.length].focus();
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          select(document.activeElement);
+        } else if (event.key === "Escape") {
+          close({ restoreFocus: true });
+        } else if (event.key === "Tab") {
+          close();
+        } else if (event.key.length === 1 && /\S/.test(event.key)) {
+          const ordered = [...options.slice(index + 1), ...options.slice(0, index + 1)];
+          ordered.find((option) => option.dataset.value.toLowerCase().startsWith(event.key.toLowerCase()))?.focus();
+        }
+      });
+
+      listbox.addEventListener("mousedown", (event) => event.preventDefault());
+
+      listbox.addEventListener("pointermove", (event) => {
+        const option = event.target.closest('[role="option"]');
+        if (option && option !== document.activeElement) option.focus({ preventScroll: true });
+      });
+
+      listbox.addEventListener("click", (event) => {
+        const option = event.target.closest('[role="option"]');
+        if (option) select(option);
+      });
+
+      sort.addEventListener("focusout", (event) => {
+        if (!sort.contains(event.relatedTarget)) close();
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!sort.contains(event.target)) close();
+      });
+    </script>
+  </body>
+</html>
