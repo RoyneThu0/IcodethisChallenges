@@ -14,6 +14,36 @@
       crossorigin="anonymous"
       referrerpolicy="noreferrer"
     />
+    <style>
+      @keyframes snowfall {
+        to {
+          transform: translate3d(var(--drift), 105vh, 0) rotate(360deg);
+          opacity: 0.2;
+        }
+      }
+
+      .snowfall {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      .snowflake {
+        position: absolute;
+        top: -2rem;
+        color: white;
+        text-shadow: 0 1px 4px #236d7d;
+        animation: snowfall var(--duration) linear var(--delay) forwards;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .snowflake {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body
     class="w-screen min-h-screen bg-[#2C8A9E] flex items-center justify-center p-4"
@@ -115,18 +145,31 @@
         ></textarea>
       </div>
 
-      <div class="flex justify-center">
+      <div class="flex flex-col items-center gap-4">
         <button
+          id="send-feedback"
+          type="button"
           class="bg-[#2C8A9E] hover:bg-[#236d7d] text-white font-medium px-8 py-3 rounded-full transition-colors"
         >
           Send feedback
         </button>
+        <p
+          id="feedback-success"
+          class="text-[#236d7d] font-medium text-center"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Thank you! Your feedback has been received.
+        </p>
       </div>
     </div>
 
     <script>
       const ratingButtons = document.querySelectorAll(".rating-btn");
       const feedbackInput = document.querySelector("#feedback-input");
+      const sendFeedbackButton = document.querySelector("#send-feedback");
+      const feedbackSuccess = document.querySelector("#feedback-success");
 
       ratingButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -154,6 +197,41 @@
             button.dataset.rating,
           );
         });
+      });
+
+      sendFeedbackButton.addEventListener("click", () => {
+        feedbackSuccess.hidden = false;
+        sendFeedbackButton.disabled = true;
+        sendFeedbackButton.textContent = "Feedback sent";
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return;
+        }
+
+        const snowfall = document.createElement("div");
+        snowfall.className = "snowfall";
+        snowfall.setAttribute("aria-hidden", "true");
+
+        for (let index = 0; index < 28; index += 1) {
+          const snowflake = document.createElement("span");
+          snowflake.className = "snowflake";
+          snowflake.textContent = "❄";
+          snowflake.style.left = `${Math.random() * 100}%`;
+          snowflake.style.fontSize = `${12 + Math.random() * 16}px`;
+          snowflake.style.setProperty(
+            "--duration",
+            `${3 + Math.random() * 1.5}s`,
+          );
+          snowflake.style.setProperty("--delay", `${Math.random() * 0.8}s`);
+          snowflake.style.setProperty(
+            "--drift",
+            `${Math.random() * 120 - 60}px`,
+          );
+          snowfall.append(snowflake);
+        }
+
+        document.body.append(snowfall);
+        window.setTimeout(() => snowfall.remove(), 5500);
       });
     </script>
   </body>
