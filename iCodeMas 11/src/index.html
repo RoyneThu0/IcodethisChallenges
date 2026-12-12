@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICodeMas#11</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      main {
+        view-transition-name: card;
+      }
+
+      #gift {
+        view-transition-name: gift;
+      }
+
+      ::view-transition-group(*) {
+        animation-duration: 450ms;
+        animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1);
+      }
+
+      ::view-transition-old(card) {
+        animation-duration: 150ms;
+      }
+
+      ::view-transition-old(root) {
+        display: none;
+      }
+
+      ::view-transition-new(root) {
+        animation: none;
+      }
+    </style>
+  </head>
+  <body
+    class="flex min-h-dvh items-center justify-center bg-[#2C8A9E] px-4 pt-24 pb-10 antialiased"
+  >
+    <canvas
+      id="snow"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 size-full"
+    ></canvas>
+
+    <main
+      data-view="picker"
+      class="group/card relative z-10 w-full max-w-2xl rounded-3xl bg-white p-8 shadow-2xl data-[view=confirmation]:max-w-md md:p-12"
+    >
+      <img
+        id="gift"
+        src="https://cdn3d.iconscout.com/3d/premium/thumb/gift-box-3d-icon-png-download-12085230.png"
+        alt=""
+        class="absolute -top-20 -left-2 size-32 -rotate-12 object-contain group-data-[view=confirmation]/card:-top-20 group-data-[view=confirmation]/card:left-1/2 group-data-[view=confirmation]/card:size-40 group-data-[view=confirmation]/card:-translate-x-1/2 group-data-[view=confirmation]/card:rotate-0 md:-top-24 md:-left-16 md:size-48"
+      />
+
+      <button
+        id="close"
+        type="button"
+        aria-label="Close"
+        class="absolute top-6 right-6 flex size-8 cursor-pointer items-center justify-center rounded-full text-xl text-gray-400 transition-colors hover:text-gray-600 focus-visible:outline-2 focus-visible:outline-[#2C8A9E]"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <section id="picker" aria-labelledby="picker-title">
+        <h1
+          id="picker-title"
+          class="mt-6 mb-4 text-center text-3xl font-bold text-gray-900 md:mt-0 md:text-4xl"
+        >
+          Gift the joy of choice
+        </h1>
+        <p class="mx-auto mb-8 max-w-lg text-center text-gray-600">
+          Show them you care with a gift they'll love. With an online gift card,
+          they can choose from a wide selection of products.
+        </p>
+
+        <div class="mb-8 flex items-center justify-center gap-4">
+          <button
+            id="decrease"
+            type="button"
+            aria-label="Decrease amount"
+            class="flex size-10 cursor-pointer items-center justify-center rounded-full text-gray-600 ring-1 ring-gray-300 transition ring-inset hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C8A9E] disabled:pointer-events-none disabled:opacity-40"
+            disabled
+          >
+            <i class="fa-solid fa-minus text-sm" aria-hidden="true"></i>
+          </button>
+          <output
+            id="current-amount"
+            class="w-24 text-center text-3xl font-bold text-gray-900 tabular-nums"
+            >$25</output
+          >
+          <button
+            id="increase"
+            type="button"
+            aria-label="Increase amount"
+            class="flex size-10 cursor-pointer items-center justify-center rounded-full text-gray-600 ring-1 ring-gray-300 transition ring-inset hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C8A9E] disabled:pointer-events-none disabled:opacity-40"
+          >
+            <i class="fa-solid fa-plus text-sm" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Gift card amount"
+          class="mb-10 grid grid-cols-3 gap-3 md:gap-4"
+        >
+          <button
+            type="button"
+            class="amount-btn cursor-pointer rounded-xl py-3 font-medium text-gray-700 ring-1 ring-gray-300 transition ring-inset hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C8A9E] aria-pressed:bg-gray-50 aria-pressed:text-gray-900 aria-pressed:ring-2 aria-pressed:ring-gray-900"
+            aria-pressed="true"
+            data-amount="25"
+          >
+            $25
+          </button>
+          <button
+            type="button"
+            class="amount-btn cursor-pointer rounded-xl py-3 font-medium text-gray-700 ring-1 ring-gray-300 transition ring-inset hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C8A9E] aria-pressed:bg-gray-50 aria-pressed:text-gray-900 aria-pressed:ring-2 aria-pressed:ring-gray-900"
+            aria-pressed="false"
+            data-amount="50"
+          >
+            $50
+          </button>
+          <button
+            type="button"
+            class="amount-btn cursor-pointer rounded-xl py-3 font-medium text-gray-700 ring-1 ring-gray-300 transition ring-inset hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C8A9E] aria-pressed:bg-gray-50 aria-pressed:text-gray-900 aria-pressed:ring-2 aria-pressed:ring-gray-900"
+            aria-pressed="false"
+            data-amount="75"
+          >
+            $75
+          </button>
+          <button
+            type="button"
+            class="amount-btn cursor-pointer rounded-xl py-3 font-medium text-gray-700 ring-1 ring-gray-300 transition ring-inset hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C8A9E] aria-pressed:bg-gray-50 aria-pressed:text-gray-900 aria-pressed:ring-2 aria-pressed:ring-gray-900"
+            aria-pressed="false"
+            data-amount="100"
+          >
+            $100
+          </button>
+          <button
+            type="button"
+            class="amount-btn cursor-pointer rounded-xl py-3 font-medium text-gray-700 ring-1 ring-gray-300 transition ring-inset hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C8A9E] aria-pressed:bg-gray-50 aria-pressed:text-gray-900 aria-pressed:ring-2 aria-pressed:ring-gray-900"
+            aria-pressed="false"
+            data-amount="200"
+          >
+            $200
+          </button>
+          <button
+            type="button"
+            class="amount-btn cursor-pointer rounded-xl py-3 font-medium text-gray-700 ring-1 ring-gray-300 transition ring-inset hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C8A9E] aria-pressed:bg-gray-50 aria-pressed:text-gray-900 aria-pressed:ring-2 aria-pressed:ring-gray-900"
+            aria-pressed="false"
+            data-amount="300"
+          >
+            $300
+          </button>
+        </div>
+
+        <div class="flex justify-center">
+          <button
+            id="add-to-cart"
+            type="button"
+            class="flex cursor-pointer items-center gap-2 rounded-full bg-[#2C8A9E] px-8 py-3 font-medium text-white transition-colors hover:bg-[#236d7d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C8A9E]"
+          >
+            Add to cart
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="confirmation"
+        aria-labelledby="confirmation-title"
+        class="pt-14 text-center md:pt-10"
+        hidden
+      >
+        <h2
+          id="confirmation-title"
+          tabindex="-1"
+          class="mb-3 text-3xl font-bold text-gray-900 outline-none"
+        >
+          Added to your cart!
+        </h2>
+        <p class="mb-8 text-balance text-gray-600">
+          They're going to love picking out their gift.
+        </p>
+        <div
+          class="mb-8 flex items-center gap-3 rounded-xl bg-gray-50 p-4 text-left font-medium text-gray-900 ring-1 ring-gray-200 ring-inset"
+        >
+          <span
+            class="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#2C8A9E] text-sm text-white"
+          >
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </span>
+          Online gift card
+          <span
+            id="confirmed-amount"
+            class="ml-auto text-xl font-bold tabular-nums"
+          ></span>
+        </div>
+        <button
+          id="add-another"
+          type="button"
+          class="cursor-pointer rounded-full bg-[#2C8A9E] px-8 py-3 font-medium text-white transition-colors hover:bg-[#236d7d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C8A9E]"
+        >
+          Add another gift card
+        </button>
+      </section>
+    </main>
+
+    <script>
+      const amounts = [25, 50, 75, 100, 200, 300];
+      const currentAmountEl = document.querySelector("#current-amount");
+      const decreaseButton = document.querySelector("#decrease");
+      const increaseButton = document.querySelector("#increase");
+      const amountButtons = document.querySelectorAll(".amount-btn");
+      const addToCartButton = document.querySelector("#add-to-cart");
+      const picker = document.querySelector("#picker");
+      const confirmation = document.querySelector("#confirmation");
+      const confirmationTitle = document.querySelector("#confirmation-title");
+      const confirmedAmount = document.querySelector("#confirmed-amount");
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+
+      let currentAmount = amounts[0];
+
+      const updateAmount = (amount) => {
+        currentAmount = amount;
+        currentAmountEl.textContent = `$${amount}`;
+        decreaseButton.disabled = amount === amounts[0];
+        increaseButton.disabled = amount === amounts.at(-1);
+        amountButtons.forEach((button) => {
+          button.setAttribute(
+            "aria-pressed",
+            String(Number(button.dataset.amount) === amount),
+          );
+        });
+      };
+
+      const step = (direction) =>
+        updateAmount(amounts[amounts.indexOf(currentAmount) + direction]);
+
+      const card = document.querySelector("main");
+      const snow = document.querySelector("#snow").getContext("2d");
+      const random = (min, max) => min + Math.random() * (max - min);
+
+      const drawSprite = (paint) => {
+        const sprite = document.createElement("canvas");
+        sprite.width = sprite.height = 128;
+        const context = sprite.getContext("2d");
+        context.translate(64, 64);
+        paint(context);
+        return sprite;
+      };
+
+      const drawCrystal = (branches, core) =>
+        drawSprite((context) => {
+          const path = new Path2D();
+          for (let arm = 0; arm < 6; arm += 1) {
+            const angle = (arm * Math.PI) / 3;
+            const point = (distance, turn = 0, length = 0) => [
+              Math.cos(angle) * distance + Math.cos(angle + turn) * length,
+              Math.sin(angle) * distance + Math.sin(angle + turn) * length,
+            ];
+            path.moveTo(0, 0);
+            path.lineTo(...point(56));
+            branches.forEach(([distance, length]) => {
+              path.moveTo(...point(distance, Math.PI / 3, length));
+              path.lineTo(...point(distance));
+              path.lineTo(...point(distance, -Math.PI / 3, length));
+            });
+            path.moveTo(...point(core));
+            path.lineTo(
+              Math.cos(angle + Math.PI / 3) * core,
+              Math.sin(angle + Math.PI / 3) * core,
+            );
+          }
+          context.lineCap = context.lineJoin = "round";
+          context.strokeStyle = "#5fb3c6";
+          context.lineWidth = 11;
+          context.stroke(path);
+          context.strokeStyle = "white";
+          context.lineWidth = 5;
+          context.stroke(path);
+        });
+
+      const crystals = [
+        drawCrystal([[24, 18], [40, 12]], 12),
+        drawCrystal([[32, 22], [46, 9]], 18),
+        drawCrystal([[18, 10], [30, 16], [43, 10]], 0),
+      ];
+      const powder = drawSprite((context) => {
+        const glow = context.createRadialGradient(0, 0, 0, 0, 0, 60);
+        glow.addColorStop(0, "white");
+        glow.addColorStop(0.4, "rgb(255 255 255 / 0.9)");
+        glow.addColorStop(1, "rgb(255 255 255 / 0)");
+        context.fillStyle = glow;
+        context.fillRect(-64, -64, 128, 128);
+      });
+
+      const pileStep = 6;
+      let flakes = [];
+      let pile = [];
+      let stormEnds = 0;
+      let meltStarts = 0;
+      let lastFrame = 0;
+      let running = false;
+
+      const addFlake = (width) => {
+        const depth = Math.random() ** 1.6;
+        const crystal = crystals[Math.floor(Math.random() * crystals.length)];
+        flakes.push({
+          sprite: depth < 0.25 ? powder : crystal,
+          x: random(-0.3, 1.05) * width,
+          y: -40,
+          size: 6 + depth * 26,
+          fall: 170 + depth * 330,
+          opacity: 0.55 + depth * 0.45,
+          angle: random(0, Math.PI * 2),
+          spin: random(-2, 2),
+          tumble: random(0, Math.PI * 2),
+          tumbleSpeed: random(1, 4),
+        });
+      };
+
+      const pileLimit = (x, width) => {
+        const edge = Math.min(1, x / 60, (width - x) / 60);
+        return (
+          Math.sqrt(Math.max(0, edge)) *
+          (19 + 5 * Math.sin(x / 47) + 3 * Math.sin(x / 19 + 2))
+        );
+      };
+
+      const cardEdge = (x, width) => {
+        const inset = Math.max(0, 24 - Math.min(x, width - x));
+        return 24 - Math.sqrt(Math.max(0, 24 ** 2 - inset ** 2));
+      };
+
+      const settle = (x, size, width) => {
+        pile.forEach((height, index) => {
+          const distance = (index * pileStep - x) / 22;
+          if (Math.abs(distance) > 3) return;
+          const limit = pileLimit(index * pileStep, width);
+          if (height >= limit) return;
+          const added = size * 0.28 * Math.exp(-(distance ** 2));
+          pile[index] += added * (1 - height / limit);
+        });
+      };
+
+      const drawPile = (box) => {
+        snow.beginPath();
+        snow.moveTo(box.left, box.top + 40);
+        pile.forEach((height, index) => {
+          const x = Math.min(index * pileStep, box.width);
+          snow.lineTo(box.left + x, box.top + cardEdge(x, box.width) - height);
+        });
+        snow.lineTo(box.right, box.top + 40);
+        snow.fillStyle = "white";
+        snow.fill();
+      };
+
+      const drawFlake = (flake, scale) => {
+        const cos = Math.cos(flake.angle) * scale;
+        const sin = Math.sin(flake.angle) * scale;
+        const flip = 0.35 + 0.65 * Math.abs(Math.cos(flake.tumble));
+        snow.setTransform(
+          cos * flip,
+          sin * flip,
+          -sin,
+          cos,
+          flake.x * scale,
+          flake.y * scale,
+        );
+        snow.globalAlpha = flake.opacity;
+        snow.drawImage(
+          flake.sprite,
+          -flake.size / 2,
+          -flake.size / 2,
+          flake.size,
+          flake.size,
+        );
+      };
+
+      const drawFrame = (now) => {
+        const seconds = Math.min((now - lastFrame) / 1000, 0.05);
+        lastFrame = now;
+        const { canvas } = snow;
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        const scale = Math.min(window.devicePixelRatio, 2);
+        const box = card.getBoundingClientRect();
+        const wind = 90 + 70 * Math.sin(now / 700);
+
+        if (
+          canvas.width !== Math.round(width * scale) ||
+          canvas.height !== Math.round(height * scale)
+        ) {
+          canvas.width = Math.round(width * scale);
+          canvas.height = Math.round(height * scale);
+        }
+        snow.setTransform(1, 0, 0, 1, 0, 0);
+        snow.clearRect(0, 0, canvas.width, canvas.height);
+        snow.setTransform(scale, 0, 0, scale, 0, 0);
+        snow.globalAlpha = 1;
+
+        const pileSize = Math.ceil(box.width / pileStep) + 1;
+        if (pile.length !== pileSize) {
+          const previous = pile;
+          pile = Array.from({ length: pileSize }, (_, index) => {
+            const source = (index / (pileSize - 1)) * (previous.length - 1);
+            const limit = pileLimit(index * pileStep, box.width);
+            return Math.min(previous[Math.round(source)] ?? 0, limit);
+          });
+        }
+
+        if (now < stormEnds) {
+          const expected = (25 + width / 18) * seconds;
+          const count = Math.floor(expected + Math.random());
+          for (let index = 0; index < count; index += 1) addFlake(width);
+        }
+        if (now > meltStarts) {
+          pile = pile.map((depth) => Math.max(0, depth - 12 * seconds));
+        }
+        drawPile(box);
+
+        flakes = flakes.filter((flake) => {
+          flake.angle += flake.spin * seconds;
+          flake.tumble += flake.tumbleSpeed * seconds;
+
+          const previous = flake.y;
+          flake.x += wind * (flake.size / 20) * seconds;
+          flake.y += flake.fall * seconds;
+          const x = flake.x - box.left;
+          if (x > 0 && x < box.width) {
+            const surface =
+              box.top + cardEdge(x, box.width) - pile[Math.round(x / pileStep)];
+            if (previous <= surface && flake.y > surface) {
+              settle(x, flake.size, box.width);
+              return false;
+            }
+          }
+          if (flake.y > height + 40) return false;
+
+          drawFlake(flake, scale);
+          return true;
+        });
+
+        running =
+          flakes.length > 0 ||
+          now < stormEnds ||
+          pile.some((depth) => depth > 0);
+        if (running) requestAnimationFrame(drawFrame);
+      };
+
+      const letItSnow = () => {
+        const now = performance.now();
+        stormEnds = now + 4000;
+        meltStarts = now + 8000;
+        if (running) return;
+        running = true;
+        lastFrame = now;
+        requestAnimationFrame(drawFrame);
+      };
+
+      decreaseButton.addEventListener("click", () => step(-1));
+      increaseButton.addEventListener("click", () => step(1));
+      amountButtons.forEach((button) => {
+        button.addEventListener("click", () =>
+          updateAmount(Number(button.dataset.amount)),
+        );
+      });
+
+      const showView = (view) => {
+        const update = () => {
+          card.dataset.view = view;
+          picker.hidden = view !== "picker";
+          confirmation.hidden = view !== "confirmation";
+          const target = view === "picker" ? addToCartButton : confirmationTitle;
+          target.focus({ preventScroll: true });
+        };
+        if (reducedMotion.matches || !document.startViewTransition) update();
+        else document.startViewTransition(update);
+      };
+
+      const backToPicker = () => {
+        if (card.dataset.view === "confirmation") showView("picker");
+      };
+
+      addToCartButton.addEventListener("click", () => {
+        confirmedAmount.textContent = `$${currentAmount}`;
+        showView("confirmation");
+        if (!reducedMotion.matches) letItSnow();
+      });
+
+      document.querySelector("#add-another").addEventListener("click", backToPicker);
+      document.querySelector("#close").addEventListener("click", backToPicker);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") backToPicker();
+      });
+    </script>
+  </body>
+</html>
