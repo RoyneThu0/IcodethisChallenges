@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" class="sm:text-sm">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICodeMas#18</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="bg-gray-50 text-gray-700 antialiased">
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-8 lg:py-20">
+      <h1 class="sr-only">Christmas store</h1>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          class="flex h-11 cursor-pointer items-center gap-2 rounded-lg bg-gray-200 px-4 text-sm font-medium whitespace-nowrap text-gray-800 transition-colors hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+        >
+          Filters off
+          <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+        </button>
+        <div class="relative order-last w-full sm:order-none sm:w-auto">
+          <select
+            id="sort"
+            aria-label="Sort by"
+            class="h-11 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 pr-10 pl-4 text-base font-medium text-gray-800 transition-colors hover:bg-gray-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:text-sm"
+          >
+            <option value="recent">Most recent</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+          <i
+            class="pointer-events-none fa-solid fa-chevron-down absolute top-1/2 right-4 -translate-y-1/2 text-xs"
+            aria-hidden="true"
+          ></i>
+        </div>
+
+        <div
+          id="views"
+          role="group"
+          aria-label="Columns"
+          class="ml-auto flex gap-1 rounded-lg bg-gray-200 p-1"
+        >
+          <button
+            type="button"
+            data-view="1"
+            aria-label="1 column"
+            aria-pressed="false"
+            class="grid size-9 cursor-pointer place-items-center rounded-md text-gray-600 transition hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-teal-700 aria-pressed:bg-white aria-pressed:text-teal-700 aria-pressed:shadow-sm"
+          >
+            <span class="flex gap-0">
+              <span class="size-4 border-2"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            data-view="2"
+            aria-label="2 columns"
+            aria-pressed="true"
+            class="grid size-9 cursor-pointer place-items-center rounded-md text-gray-600 transition hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-teal-700 aria-pressed:bg-white aria-pressed:text-teal-700 aria-pressed:shadow-sm"
+          >
+            <span class="flex gap-1">
+              <span class="h-4 w-1.5 bg-current"></span>
+              <span class="h-4 w-1.5 bg-current"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            data-view="3"
+            aria-label="3 columns"
+            aria-pressed="false"
+            class="grid size-9 cursor-pointer place-items-center rounded-md text-gray-600 transition hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-teal-700 aria-pressed:bg-white aria-pressed:text-teal-700 aria-pressed:shadow-sm max-md:hidden"
+          >
+            <span class="flex gap-0.5">
+              <span class="h-4 w-1 bg-current"></span>
+              <span class="h-4 w-1 bg-current"></span>
+              <span class="h-4 w-1 bg-current"></span>
+            </span>
+          </button>
+          <button
+            type="button"
+            data-view="4"
+            aria-label="4 columns"
+            aria-pressed="false"
+            class="grid size-9 cursor-pointer place-items-center rounded-md text-gray-600 transition hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-teal-700 aria-pressed:bg-white aria-pressed:text-teal-700 aria-pressed:shadow-sm max-lg:hidden"
+          >
+            <span class="flex gap-0.5">
+              <span class="h-4 w-0.5 bg-current"></span>
+              <span class="h-4 w-0.5 bg-current"></span>
+              <span class="h-4 w-0.5 bg-current"></span>
+              <span class="h-4 w-0.5 bg-current"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <ul
+        id="products"
+        data-columns="2"
+        class="mt-6 grid gap-4 data-[columns=2]:grid-cols-2 data-[columns=3]:grid-cols-3 data-[columns=4]:grid-cols-4 sm:gap-6"
+      >
+        <li data-price="19.99" class="@container [view-transition-name:tree]">
+          <article
+            class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-900/5 @md:flex-row"
+          >
+            <div
+              class="relative aspect-4/3 shrink-0 bg-gray-100 @md:aspect-auto @md:w-2/5 @3xl:w-1/4"
+            >
+              <img
+                src="https://file.aiquickdraw.com/imgcompressed/img/compressed_cdd7d9dd67f8abe640918f8851f92782.webp"
+                alt=""
+                class="absolute inset-0 size-full object-contain p-6 mix-blend-multiply"
+              />
+              <p
+                class="absolute top-3 left-3 rounded-md bg-teal-700 px-2.5 py-1 text-xs font-bold text-white uppercase"
+              >
+                New
+              </p>
+            </div>
+            <div class="flex grow flex-col items-start p-4 @3xs:p-6">
+              <h2
+                class="text-base font-semibold text-balance text-gray-900 @3xs:text-xl"
+              >
+                Christmas Tree Decoration
+              </h2>
+              <p
+                class="mt-1 flex flex-wrap items-baseline gap-x-2 text-xl font-bold text-gray-900 tabular-nums @3xs:text-2xl"
+              >
+                $19.99
+              </p>
+              <p class="mt-3 text-sm/6 text-pretty text-gray-600 @max-3xs:hidden">
+                Perfect for adding a festive touch to any space, this miniature tree brings the magic of Christmas right into your home. Crafted with care, it’s a delightful…
+              </p>
+              <div class="mt-auto w-full pt-5">
+                <button
+                  type="button"
+                  data-cart
+                  class="group grid w-full cursor-pointer place-items-center rounded-lg bg-teal-700 px-3 py-3 text-sm font-medium whitespace-nowrap text-white transition *:col-start-1 *:row-start-1 hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 active:scale-95 data-added:bg-teal-900 @md:w-auto @md:px-6"
+                >
+                  <span class="flex items-center gap-2 group-data-added:invisible">
+                    Add to cart
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    <span class="sr-only">: Christmas Tree Decoration</span>
+                  </span>
+                  <span
+                    class="invisible flex items-center gap-2 group-data-added:visible"
+                  >
+                    Added
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    <span class="sr-only">: Christmas Tree Decoration</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-price="9.99" class="@container [view-transition-name:gift]">
+          <article
+            class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-900/5 @md:flex-row"
+          >
+            <div
+              class="relative aspect-4/3 shrink-0 bg-gray-100 @md:aspect-auto @md:w-2/5 @3xl:w-1/4"
+            >
+              <img
+                src="https://cdn3d.iconscout.com/3d/premium/thumb/gift-box-3d-icon-png-download-3286985.png"
+                alt=""
+                class="absolute inset-0 size-full object-contain p-6 mix-blend-multiply"
+              />
+              <p
+                class="absolute top-3 left-3 rounded-md bg-red-600 px-2.5 py-1 text-xs font-bold text-white uppercase"
+              >
+                -23%
+              </p>
+            </div>
+            <div class="flex grow flex-col items-start p-4 @3xs:p-6">
+              <h2
+                class="text-base font-semibold text-balance text-gray-900 @3xs:text-xl"
+              >
+                Gift Box
+              </h2>
+              <p
+                class="mt-1 flex flex-wrap items-baseline gap-x-2 text-xl font-bold text-gray-900 tabular-nums @3xs:text-2xl"
+              >
+                $9.99
+                <s class="text-base font-normal text-gray-500"
+                  ><span class="sr-only">Was </span>$12.99</s
+                >
+              </p>
+              <p class="mt-3 text-sm/6 text-pretty text-gray-600 @max-3xs:hidden">
+                Unwrap the joy of the season with our elegant Gift Box decoration. Adorned with festive details, it’s not just a decoration; it’s a promise of surprises and…
+              </p>
+              <div class="mt-auto w-full pt-5">
+                <button
+                  type="button"
+                  data-cart
+                  class="group grid w-full cursor-pointer place-items-center rounded-lg bg-teal-700 px-3 py-3 text-sm font-medium whitespace-nowrap text-white transition *:col-start-1 *:row-start-1 hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 active:scale-95 data-added:bg-teal-900 @md:w-auto @md:px-6"
+                >
+                  <span class="flex items-center gap-2 group-data-added:invisible">
+                    Add to cart
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    <span class="sr-only">: Gift Box</span>
+                  </span>
+                  <span
+                    class="invisible flex items-center gap-2 group-data-added:visible"
+                  >
+                    Added
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    <span class="sr-only">: Gift Box</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-price="12.99" class="@container [view-transition-name:gingerbread]">
+          <article
+            class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-900/5 @md:flex-row"
+          >
+            <div
+              class="relative aspect-4/3 shrink-0 bg-gray-100 @md:aspect-auto @md:w-2/5 @3xl:w-1/4"
+            >
+              <img
+                src="https://png.pngtree.com/png-clipart/20230502/original/pngtree-gingerbread-man-cookie-christmas-3d-png-image_9132944.png"
+                alt=""
+                class="absolute inset-0 size-full object-contain p-6 mix-blend-multiply"
+              />
+            </div>
+            <div class="flex grow flex-col items-start p-4 @3xs:p-6">
+              <h2
+                class="text-base font-semibold text-balance text-gray-900 @3xs:text-xl"
+              >
+                Gingerbread Man Cookie
+              </h2>
+              <p
+                class="mt-1 flex flex-wrap items-baseline gap-x-2 text-xl font-bold text-gray-900 tabular-nums @3xs:text-2xl"
+              >
+                $12.99
+              </p>
+              <p class="mt-3 text-sm/6 text-pretty text-gray-600 @max-3xs:hidden">
+                With its sugary charm and festive details, this decoration adds a touch of whimsy to your home. Hang it in your kitchen or display it in the kitchen for a delightful seasonal…
+              </p>
+              <div class="mt-auto w-full pt-5">
+                <button
+                  type="button"
+                  data-cart
+                  class="group grid w-full cursor-pointer place-items-center rounded-lg bg-teal-700 px-3 py-3 text-sm font-medium whitespace-nowrap text-white transition *:col-start-1 *:row-start-1 hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 active:scale-95 data-added:bg-teal-900 @md:w-auto @md:px-6"
+                >
+                  <span class="flex items-center gap-2 group-data-added:invisible">
+                    Add to cart
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    <span class="sr-only">: Gingerbread Man Cookie</span>
+                  </span>
+                  <span
+                    class="invisible flex items-center gap-2 group-data-added:visible"
+                  >
+                    Added
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    <span class="sr-only">: Gingerbread Man Cookie</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li data-price="4.99" class="@container [view-transition-name:snowflake]">
+          <article
+            class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-900/5 @md:flex-row"
+          >
+            <div
+              class="relative aspect-4/3 shrink-0 bg-gray-100 @md:aspect-auto @md:w-2/5 @3xl:w-1/4"
+            >
+              <img
+                src="https://media.istockphoto.com/id/511668251/photo/icy-snowflake-icon-isolated-on-white-background.jpg?s=612x612&amp;w=0&amp;k=20&amp;c=PSkfQJIXlTeEEPwHRJQGMefYWb8va-1TZgOOo30CP9w="
+                alt=""
+                class="absolute inset-0 size-full object-contain p-6 mix-blend-multiply"
+              />
+            </div>
+            <div class="flex grow flex-col items-start p-4 @3xs:p-6">
+              <h2
+                class="text-base font-semibold text-balance text-gray-900 @3xs:text-xl"
+              >
+                Snowflake Decoration
+              </h2>
+              <p
+                class="mt-1 flex flex-wrap items-baseline gap-x-2 text-xl font-bold text-gray-900 tabular-nums @3xs:text-2xl"
+              >
+                $4.99
+              </p>
+              <p class="mt-3 text-sm/6 text-pretty text-gray-600 @max-3xs:hidden">
+                Glistening with winter magic, this piece captures the delicate beauty of snowflakes. Hang it by the window or sprinkle them around your home for a…
+              </p>
+              <div class="mt-auto w-full pt-5">
+                <button
+                  type="button"
+                  data-cart
+                  class="group grid w-full cursor-pointer place-items-center rounded-lg bg-teal-700 px-3 py-3 text-sm font-medium whitespace-nowrap text-white transition *:col-start-1 *:row-start-1 hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 active:scale-95 data-added:bg-teal-900 @md:w-auto @md:px-6"
+                >
+                  <span class="flex items-center gap-2 group-data-added:invisible">
+                    Add to cart
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    <span class="sr-only">: Snowflake Decoration</span>
+                  </span>
+                  <span
+                    class="invisible flex items-center gap-2 group-data-added:visible"
+                  >
+                    Added
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    <span class="sr-only">: Snowflake Decoration</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </main>
+
+    <script>
+      const products = document.getElementById("products");
+      const items = [...products.children];
+      const sort = document.getElementById("sort");
+      const views = [...document.querySelectorAll("[data-view]")];
+      const tablet = matchMedia("(width >= 48rem)");
+      const desktop = matchMedia("(width >= 64rem)");
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      let chosenColumns = null;
+
+      const price = (item) => Number(item.dataset.price);
+      const name = (item) => item.querySelector("h2").textContent.trim();
+      const orders = {
+        recent: () => 0,
+        "price-asc": (a, b) => price(a) - price(b),
+        "price-desc": (a, b) => price(b) - price(a),
+        name: (a, b) => name(a).localeCompare(name(b)),
+      };
+
+      function animate(update) {
+        if (!document.startViewTransition || reducedMotion.matches) update();
+        else document.startViewTransition(update);
+      }
+
+      function sortProducts() {
+        products.append(...items.toSorted(orders[sort.value]));
+      }
+
+      function showColumns() {
+        const most = desktop.matches ? 4 : tablet.matches ? 3 : 2;
+        const usual = desktop.matches ? 2 : 1;
+        const columns = Math.min(chosenColumns ?? usual, most);
+        products.dataset.columns = columns;
+        for (const view of views)
+          view.setAttribute("aria-pressed", Number(view.dataset.view) === columns);
+      }
+
+      sort.addEventListener("change", () => animate(sortProducts));
+      for (const view of views)
+        view.addEventListener("click", () => {
+          chosenColumns = Number(view.dataset.view);
+          animate(showColumns);
+        });
+      tablet.addEventListener("change", showColumns);
+      desktop.addEventListener("change", showColumns);
+      products.addEventListener("click", (event) => {
+        event.target.closest("[data-cart]")?.toggleAttribute("data-added");
+      });
+
+      sortProducts();
+      showColumns();
+    </script>
+  </body>
+</html>
