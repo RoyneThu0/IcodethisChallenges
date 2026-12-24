@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" class="sm:text-sm">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICodeMas#23</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body
+    class="flex min-h-dvh items-center justify-center bg-[#fcd7cf] p-4 text-white antialiased"
+  >
+    <main class="w-full max-w-2xl">
+      <section
+        aria-labelledby="newsletter-title"
+        class="relative isolate flex flex-col items-center justify-end overflow-hidden rounded-2xl bg-red-950 px-6 pt-44 pb-8 text-center shadow-xl sm:aspect-3/2 sm:px-12 sm:pt-0 sm:pb-10"
+      >
+        <img
+          src="https://img.freepik.com/premium-vector/reindeer-silhouette-sleigh-christmas-background_178156-668.jpg?semt=ais_hybrid&w=740&q=80"
+          alt=""
+          width="740"
+          height="494"
+          class="absolute inset-0 -z-10 size-full scale-101 object-cover object-[37%] sm:object-center"
+        />
+
+        <h1
+          id="newsletter-title"
+          class="text-2xl font-bold tracking-tight text-balance sm:text-3xl"
+        >
+          Subscribe to our newsletter
+        </h1>
+        <p class="mt-3 max-w-md text-base text-pretty text-red-50">
+          Stay in the loop with the latest festive trends and exclusive offers by subscribing to our
+          newsletter.
+        </p>
+
+        <div class="mt-6 grid w-full grid-cols-1 max-w-sm items-center">
+          <form
+            id="subscribe"
+            class="col-start-1 row-start-1 flex rounded-full bg-white p-1 transition-opacity duration-300 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-white inert:opacity-0 motion-reduce:transition-none"
+          >
+            <input
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              aria-label="Email address"
+              placeholder="Enter your email"
+              class="min-w-0 flex-1 rounded-full px-4 text-base text-gray-900 outline-none placeholder:text-gray-500"
+            />
+            <button
+              type="submit"
+              class="shrink-0 cursor-pointer rounded-full bg-cyan-800 px-5 py-2.5 font-semibold transition-colors hover:bg-cyan-900 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+            >
+              Subscribe
+            </button>
+          </form>
+
+          <p
+            id="subscribed"
+            inert
+            tabindex="-1"
+            class="col-start-1 row-start-1 font-semibold text-balance transition-opacity duration-300 outline-none inert:opacity-0 motion-reduce:transition-none"
+          >
+            <i class="fa-solid fa-circle-check mr-1" aria-hidden="true"></i>
+            Thanks for subscribing!
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById("subscribe");
+      const subscribed = document.getElementById("subscribed");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        subscribed.inert = false;
+        subscribed.focus();
+        form.inert = true;
+      });
+    </script>
+  </body>
+</html>
