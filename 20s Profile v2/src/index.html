@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>20's Profile</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body
+    class="flex min-h-dvh items-center justify-center bg-stone-900 bg-cover bg-center px-4 py-8"
+    style="
+      background-image: url(https://static.vecteezy.com/system/resources/thumbnails/050/751/916/small/distressed-vintage-overlay-texture-on-black-background-photo.jpg);
+    "
+  >
+    <main
+      class="relative flex w-full max-w-72 flex-col items-center sm:max-w-sm"
+    >
+      <input
+        type="checkbox"
+        id="menu"
+        class="peer sr-only"
+        aria-label="Show Jeanie's menu"
+        checked
+      />
+      <label
+        for="menu"
+        class="group relative z-10 block w-full cursor-pointer overflow-hidden rounded-md shadow-xl shadow-black/50 outline-offset-4 outline-amber-400 peer-focus-visible:outline-2 peer-checked:[&_i]:rotate-180"
+      >
+        <img
+          src="https://images.stockcake.com/public/b/b/5/bb5fd1be-ad1e-4d7c-96b9-a0de686d74a1_large/elegant-retro-portrait-stockcake.jpg"
+          alt="Black and white portrait of Jeanie"
+          class="aspect-5/4 w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+        />
+        <i
+          class="fa-solid fa-chevron-down absolute right-4 bottom-4 text-white transition-transform duration-500 text-shadow-lg text-shadow-black/60"
+          aria-hidden="true"
+        ></i>
+      </label>
+
+      <nav
+        aria-label="Jeanie"
+        class="invisible -mt-2 grid w-10/12 grid-rows-[0fr] rounded-md shadow-lg shadow-black/50 transition-all duration-700 ease-out peer-checked:visible peer-checked:grid-rows-[1fr] motion-reduce:transition-none starting:peer-checked:grid-rows-[0fr]"
+      >
+        <div
+          class="flex min-h-0 flex-col justify-end overflow-hidden rounded-md bg-stone-800"
+        >
+          <ul class="pt-6 pb-9">
+            <li>
+              <a
+                href="#"
+                class="group flex items-center gap-4 px-6 py-2 text-stone-200 transition-colors hover:bg-stone-700 hover:text-amber-400 focus-visible:bg-stone-700 focus-visible:text-amber-400 focus-visible:outline-none"
+              >
+                <i
+                  class="fa-solid fa-user w-5 text-center text-sm text-amber-500"
+                  aria-hidden="true"
+                ></i>
+                <span
+                  class="transition-transform duration-300 group-hover:translate-x-1"
+                  >View Profile</span
+                >
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="group flex items-center gap-4 px-6 py-2 text-stone-200 transition-colors hover:bg-stone-700 hover:text-amber-400 focus-visible:bg-stone-700 focus-visible:text-amber-400 focus-visible:outline-none"
+              >
+                <i
+                  class="fa-solid fa-message w-5 text-center text-sm text-amber-500"
+                  aria-hidden="true"
+                ></i>
+                <span
+                  class="transition-transform duration-300 group-hover:translate-x-1"
+                  >Direct messages</span
+                >
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="group flex items-center gap-4 px-6 py-2 text-stone-200 transition-colors hover:bg-stone-700 hover:text-amber-400 focus-visible:bg-stone-700 focus-visible:text-amber-400 focus-visible:outline-none"
+              >
+                <i
+                  class="fa-solid fa-folder-open w-5 text-center text-sm text-amber-500"
+                  aria-hidden="true"
+                ></i>
+                <span
+                  class="transition-transform duration-300 group-hover:translate-x-1"
+                  >View Files</span
+                >
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="group flex items-center gap-4 px-6 py-2 text-stone-200 transition-colors hover:bg-stone-700 hover:text-amber-400 focus-visible:bg-stone-700 focus-visible:text-amber-400 focus-visible:outline-none"
+              >
+                <i
+                  class="fa-solid fa-phone w-5 text-center text-sm text-amber-500"
+                  aria-hidden="true"
+                ></i>
+                <span
+                  class="transition-transform duration-300 group-hover:translate-x-1"
+                  >Call</span
+                >
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <label
+        class="relative z-20 -mt-5 grid cursor-pointer rounded-xl bg-amber-500 px-6 py-2 font-semibold text-stone-900 shadow-lg shadow-black/40 outline-offset-4 outline-amber-400 transition-colors select-none hover:bg-amber-400 has-checked:bg-stone-100 has-focus-visible:outline-2"
+      >
+        <input
+          type="checkbox"
+          id="follow"
+          class="peer sr-only"
+          aria-label="Follow Jeanie"
+        />
+        <span
+          class="col-start-1 row-start-1 flex items-center justify-center gap-2 peer-checked:invisible"
+        >
+          <i class="fa-solid fa-plus text-sm" aria-hidden="true"></i>
+          Follow Jeanie
+        </span>
+        <span
+          class="invisible col-start-1 row-start-1 flex items-center justify-center gap-2 peer-checked:visible"
+        >
+          <i class="fa-solid fa-check text-sm" aria-hidden="true"></i>
+          Following
+        </span>
+      </label>
+    </main>
+  </body>
+</html>
