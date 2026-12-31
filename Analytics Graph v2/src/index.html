@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics Graph</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  </head>
+  <body
+    class="flex min-h-dvh items-center justify-center bg-[#13183f] px-4 py-8"
+  >
+    <main
+      class="group w-full max-w-72 rounded-xl shadow-2xl shadow-black/40 sm:max-w-lg"
+    >
+      <h1
+        class="rounded-t-xl bg-[#161b4e] p-4 text-center text-sm font-semibold tracking-wider text-white uppercase"
+      >
+        Visitors per day
+      </h1>
+      <div
+        class="flex flex-col items-center gap-6 rounded-b-xl bg-[#0f1333] p-6 sm:flex-row sm:gap-8"
+      >
+        <div class="relative size-44 shrink-0 sm:size-48">
+          <canvas
+            id="visitors"
+            role="img"
+            aria-label="Doughnut chart of 38k daily visitors: 41%, 29%, 23%, 4% and 3%"
+          ></canvas>
+          <input
+            type="radio"
+            name="slice"
+            id="total"
+            class="peer sr-only"
+            aria-label="Visitors total"
+            checked
+          />
+          <label
+            for="total"
+            class="absolute inset-8 flex cursor-pointer flex-col items-center justify-center rounded-full text-center outline-white peer-focus-visible:outline-2"
+          >
+            <span id="amount" class="text-3xl font-bold text-white">38k</span>
+            <span
+              id="caption"
+              class="text-xs text-indigo-200"
+              aria-live="polite"
+              >Visitors Total</span
+            >
+          </label>
+        </div>
+        <ul class="flex w-full flex-col gap-3">
+          <li>
+            <input
+              type="radio"
+              name="slice"
+              id="slice-1"
+              value="41"
+              class="peer sr-only"
+            />
+            <label
+              for="slice-1"
+              class="flex cursor-pointer items-center gap-3 text-sm text-indigo-100 outline-offset-4 outline-white transition-opacity duration-300 group-has-[#total:not(:checked)]:opacity-40 hover:opacity-100! peer-checked:opacity-100! peer-focus-visible:outline-2"
+            >
+              <span
+                class="w-10 rounded-full bg-[#b983e9] py-0.5 text-center text-xs font-semibold text-black"
+                >41%</span
+              >
+              <span>Morbi ligula</span>
+              <span class="ml-auto pl-4 text-indigo-200/70 tabular-nums"
+                >15.6k</span
+              >
+            </label>
+          </li>
+          <li>
+            <input
+              type="radio"
+              name="slice"
+              id="slice-2"
+              value="29"
+              class="peer sr-only"
+            />
+            <label
+              for="slice-2"
+              class="flex cursor-pointer items-center gap-3 text-sm text-indigo-100 outline-offset-4 outline-white transition-opacity duration-300 group-has-[#total:not(:checked)]:opacity-40 hover:opacity-100! peer-checked:opacity-100! peer-focus-visible:outline-2"
+            >
+              <span
+                class="w-10 rounded-full bg-[#ff5f86] py-0.5 text-center text-xs font-semibold text-black"
+                >29%</span
+              >
+              <span>Scelerisque</span>
+              <span class="ml-auto pl-4 text-indigo-200/70 tabular-nums"
+                >11k</span
+              >
+            </label>
+          </li>
+          <li>
+            <input
+              type="radio"
+              name="slice"
+              id="slice-3"
+              value="23"
+              class="peer sr-only"
+            />
+            <label
+              for="slice-3"
+              class="flex cursor-pointer items-center gap-3 text-sm text-indigo-100 outline-offset-4 outline-white transition-opacity duration-300 group-has-[#total:not(:checked)]:opacity-40 hover:opacity-100! peer-checked:opacity-100! peer-focus-visible:outline-2"
+            >
+              <span
+                class="w-10 rounded-full bg-[#ff8a00] py-0.5 text-center text-xs font-semibold text-black"
+                >23%</span
+              >
+              <span>Praesent maecenas</span>
+              <span class="ml-auto pl-4 text-indigo-200/70 tabular-nums"
+                >8.7k</span
+              >
+            </label>
+          </li>
+          <li>
+            <input
+              type="radio"
+              name="slice"
+              id="slice-4"
+              value="4"
+              class="peer sr-only"
+            />
+            <label
+              for="slice-4"
+              class="flex cursor-pointer items-center gap-3 text-sm text-indigo-100 outline-offset-4 outline-white transition-opacity duration-300 group-has-[#total:not(:checked)]:opacity-40 hover:opacity-100! peer-checked:opacity-100! peer-focus-visible:outline-2"
+            >
+              <span
+                class="w-10 rounded-full bg-[#ffd400] py-0.5 text-center text-xs font-semibold text-black"
+                >4%</span
+              >
+              <span>Morbi ligula</span>
+              <span class="ml-auto pl-4 text-indigo-200/70 tabular-nums"
+                >1.5k</span
+              >
+            </label>
+          </li>
+          <li>
+            <input
+              type="radio"
+              name="slice"
+              id="slice-5"
+              value="3"
+              class="peer sr-only"
+            />
+            <label
+              for="slice-5"
+              class="flex cursor-pointer items-center gap-3 text-sm text-indigo-100 outline-offset-4 outline-white transition-opacity duration-300 group-has-[#total:not(:checked)]:opacity-40 hover:opacity-100! peer-checked:opacity-100! peer-focus-visible:outline-2"
+            >
+              <span
+                class="w-10 rounded-full bg-[#6fffc6] py-0.5 text-center text-xs font-semibold text-black"
+                >3%</span
+              >
+              <span>Morbi ligula</span>
+              <span class="ml-auto pl-4 text-indigo-200/70 tabular-nums"
+                >1.1k</span
+              >
+            </label>
+          </li>
+        </ul>
+      </div>
+    </main>
+    <script>
+      const colors = ["#b983e9", "#ff5f86", "#ff8a00", "#ffd400", "#6fffc6"];
+      const slices = [...document.querySelectorAll("[name=slice]:not(#total)")];
+      const amount = document.querySelector("#amount");
+      const caption = document.querySelector("#caption");
+
+      const chart = new Chart("visitors", {
+        type: "doughnut",
+        data: {
+          labels: slices.map(
+            (slice) => slice.labels[0].children[1].textContent,
+          ),
+          datasets: [
+            {
+              data: slices.map((slice) => Number(slice.value)),
+              backgroundColor: [...colors],
+              borderColor: "#0f1333",
+              borderWidth: 2,
+            },
+          ],
+        },
+        options: {
+          cutout: "80%",
+          rotation: -90,
+          maintainAspectRatio: false,
+          animation: {
+            duration: matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? 0
+              : 700,
+          },
+          plugins: { legend: { display: false }, tooltip: { enabled: false } },
+          events: [],
+        },
+      });
+
+      const picked = () => slices.findIndex((slice) => slice.checked);
+      let shown = -1;
+
+      function show(index) {
+        if (index === shown) return;
+        shown = index;
+        const [, name, visitors] = slices[index]?.labels[0].children ?? [];
+        amount.textContent = visitors?.textContent ?? "38k";
+        caption.textContent = name?.textContent ?? "Visitors Total";
+        const tints = colors.map((color, i) =>
+          index < 0 || i === index ? color : color + "40",
+        );
+        chart.data.datasets[0].backgroundColor = tints;
+        chart.update();
+      }
+
+      document
+        .querySelector("main")
+        .addEventListener("change", () => show(picked()));
+      const sliceAt = (event) =>
+        chart.getElementsAtEventForMode(
+          event,
+          "nearest",
+          { intersect: true },
+          false,
+        )[0]?.index ?? -1;
+
+      chart.canvas.addEventListener("mousemove", (event) => {
+        const index = sliceAt(event);
+        chart.canvas.style.cursor = index < 0 ? "" : "pointer";
+        show(index < 0 ? picked() : index);
+      });
+      chart.canvas.addEventListener("mouseleave", () => show(picked()));
+      chart.canvas.addEventListener("click", (event) =>
+        slices[sliceAt(event)]?.click(),
+      );
+    </script>
+  </body>
+</html>
