@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Feedback</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="./output.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body
+    class="min-h-screen flex items-center justify-center bg-slate-200 px-4 py-10 text-slate-600 transition-colors duration-500 has-[#terrible:checked]:bg-rose-200 has-[#bad:checked]:bg-orange-200 has-[#ok:checked]:bg-amber-200 has-[#good:checked]:bg-lime-200 has-[#amazing:checked]:bg-emerald-200"
+  >
+    <main
+      class="w-full max-w-xl rounded-2xl bg-white p-5 sm:p-10 shadow-xl shadow-slate-900/10"
+    >
+      <form id="feedback" aria-labelledby="title" class="group/form">
+        <h1 id="title" class="text-2xl font-bold text-slate-900">
+          Give feedback
+        </h1>
+        <fieldset class="mt-3">
+          <legend class="text-base text-pretty">
+            What do you think of the issue search experience within Jira
+            projects?
+          </legend>
+          <div class="mt-6 grid grid-cols-5 gap-1 sm:gap-2">
+            <label class="group/tile cursor-pointer">
+              <input
+                type="radio"
+                id="terrible"
+                name="rating"
+                value="Terrible"
+                class="peer sr-only"
+                required
+              />
+              <span
+                class="flex flex-col items-center gap-2 rounded-xl py-3 text-xs sm:text-sm text-slate-600 transition duration-300 not-peer-checked:hover:bg-slate-100 peer-checked:bg-rose-200 peer-checked:font-semibold peer-checked:text-slate-900 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-slate-900"
+              >
+                <img
+                  src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Smiling%20face%20with%20tear/3D/smiling_face_with_tear_3d.png"
+                  alt=""
+                  class="size-9 sm:size-12 transition duration-300 motion-safe:group-hover/tile:-translate-y-0.5 motion-safe:group-has-checked/tile:scale-110 group-has-[[name=rating]:checked]/form:not-group-has-checked/tile:opacity-50"
+                />
+                Terrible
+              </span>
+            </label>
+            <label class="group/tile cursor-pointer">
+              <input
+                type="radio"
+                id="bad"
+                name="rating"
+                value="Bad"
+                class="peer sr-only"
+                required
+              />
+              <span
+                class="flex flex-col items-center gap-2 rounded-xl py-3 text-xs sm:text-sm text-slate-600 transition duration-300 not-peer-checked:hover:bg-slate-100 peer-checked:bg-orange-200 peer-checked:font-semibold peer-checked:text-slate-900 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-slate-900"
+              >
+                <img
+                  src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Frowning%20face/3D/frowning_face_3d.png"
+                  alt=""
+                  class="size-9 sm:size-12 transition duration-300 motion-safe:group-hover/tile:-translate-y-0.5 motion-safe:group-has-checked/tile:scale-110 group-has-[[name=rating]:checked]/form:not-group-has-checked/tile:opacity-50"
+                />
+                Bad
+              </span>
+            </label>
+            <label class="group/tile cursor-pointer">
+              <input
+                type="radio"
+                id="ok"
+                name="rating"
+                value="Ok"
+                class="peer sr-only"
+                required
+              />
+              <span
+                class="flex flex-col items-center gap-2 rounded-xl py-3 text-xs sm:text-sm text-slate-600 transition duration-300 not-peer-checked:hover:bg-slate-100 peer-checked:bg-amber-200 peer-checked:font-semibold peer-checked:text-slate-900 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-slate-900"
+              >
+                <img
+                  src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Neutral%20face/3D/neutral_face_3d.png"
+                  alt=""
+                  class="size-9 sm:size-12 transition duration-300 motion-safe:group-hover/tile:-translate-y-0.5 motion-safe:group-has-checked/tile:scale-110 group-has-[[name=rating]:checked]/form:not-group-has-checked/tile:opacity-50"
+                />
+                Ok
+              </span>
+            </label>
+            <label class="group/tile cursor-pointer">
+              <input
+                type="radio"
+                id="good"
+                name="rating"
+                value="Good"
+                class="peer sr-only"
+                required
+              />
+              <span
+                class="flex flex-col items-center gap-2 rounded-xl py-3 text-xs sm:text-sm text-slate-600 transition duration-300 not-peer-checked:hover:bg-slate-100 peer-checked:bg-lime-200 peer-checked:font-semibold peer-checked:text-slate-900 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-slate-900"
+              >
+                <img
+                  src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Slightly%20smiling%20face/3D/slightly_smiling_face_3d.png"
+                  alt=""
+                  class="size-9 sm:size-12 transition duration-300 motion-safe:group-hover/tile:-translate-y-0.5 motion-safe:group-has-checked/tile:scale-110 group-has-[[name=rating]:checked]/form:not-group-has-checked/tile:opacity-50"
+                />
+                Good
+              </span>
+            </label>
+            <label class="group/tile cursor-pointer">
+              <input
+                type="radio"
+                id="amazing"
+                name="rating"
+                value="Amazing"
+                class="peer sr-only"
+                required
+              />
+              <span
+                class="flex flex-col items-center gap-2 rounded-xl py-3 text-xs sm:text-sm text-slate-600 transition duration-300 not-peer-checked:hover:bg-slate-100 peer-checked:bg-emerald-200 peer-checked:font-semibold peer-checked:text-slate-900 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-slate-900"
+              >
+                <img
+                  src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Beaming%20face%20with%20smiling%20eyes/3D/beaming_face_with_smiling_eyes_3d.png"
+                  alt=""
+                  class="size-9 sm:size-12 transition duration-300 motion-safe:group-hover/tile:-translate-y-0.5 motion-safe:group-has-checked/tile:scale-110 group-has-[[name=rating]:checked]/form:not-group-has-checked/tile:opacity-50"
+                />
+                Amazing
+              </span>
+            </label>
+          </div>
+        </fieldset>
+        <div
+          id="details"
+          class="grid grid-rows-[0fr] invisible opacity-0 transition-all duration-300 motion-reduce:transition-none group-has-[:is(#terrible,#bad):checked]/form:grid-rows-[1fr] group-has-[:is(#terrible,#bad):checked]/form:visible group-has-[:is(#terrible,#bad):checked]/form:opacity-100"
+        >
+          <div class="min-h-0 overflow-hidden">
+            <label
+              id="reason-label"
+              for="reason"
+              class="block pt-6 text-sm font-semibold text-slate-900"
+              >What are the main reasons for your rating?</label
+            >
+            <textarea
+              id="reason"
+              name="reason"
+              rows="3"
+              class="mt-2 block w-full resize-none rounded-lg border border-slate-300 px-3 py-2 text-base sm:text-sm text-slate-900 transition-colors focus:border-slate-900 focus:outline-none"
+            ></textarea>
+          </div>
+        </div>
+        <div class="mt-6 space-y-3 text-sm">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                id="contact"
+                name="contact"
+                class="size-5 shrink-0 accent-slate-900 cursor-pointer"
+              />
+              <span>
+                I may be contacted about this feedback.
+                <a
+                  href="#"
+                  class="font-medium text-slate-900 underline underline-offset-2 rounded-sm hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                  >Privacy Policy</a
+                >
+              </span>
+            </label>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                id="research"
+                name="research"
+                class="size-5 shrink-0 accent-slate-900 cursor-pointer"
+              />
+              <span>
+                I’d like to help improve by joining the
+                <a
+                  href="#"
+                  class="font-medium text-slate-900 underline underline-offset-2 rounded-sm hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                  >Research Group</a
+                >
+              </span>
+            </label>
+        </div>
+        <div class="mt-8 flex items-center justify-end gap-2">
+          <button
+            type="reset"
+            class="rounded-lg px-5 py-2.5 text-sm font-semibold cursor-pointer transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+          >
+            Cancel
+          </button>
+          <button
+            id="submit"
+            type="submit"
+            class="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white cursor-pointer transition hover:bg-slate-700 active:scale-95 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed disabled:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+            disabled
+          >
+            Submit
+          </button>
+        </div>
+      </form>
+      <section
+        id="thanks"
+        aria-labelledby="thanks-title"
+        class="py-6 text-center transition duration-500 starting:opacity-0 motion-safe:starting:translate-y-2"
+        hidden
+      >
+        <img id="thanks-face" alt="" class="mx-auto size-20" />
+        <h2
+          id="thanks-title"
+          tabindex="-1"
+          class="mt-5 text-2xl font-bold text-slate-900 focus:outline-none"
+        >
+          Thanks for your feedback
+        </h2>
+        <p class="mt-2">
+          You rated issue search
+          <strong id="thanks-rating" class="text-slate-900"></strong>.
+        </p>
+        <button
+          id="edit"
+          type="button"
+          class="mt-6 rounded-lg px-5 py-2.5 text-sm font-semibold text-slate-900 cursor-pointer transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+        >
+          <i class="fa-solid fa-pen mr-1.5" aria-hidden="true"></i>
+          Edit response
+        </button>
+      </section>
+    </main>
+    <script>
+      const form = document.getElementById("feedback");
+      const thanks = document.getElementById("thanks");
+      const submit = document.getElementById("submit");
+      const reasonLabel = document.getElementById("reason-label");
+      const questions = {
+        Terrible: "What went wrong?",
+        Bad: "What got in your way?",
+      };
+
+      form.addEventListener("change", (event) => {
+        if (event.target.name !== "rating") return;
+        const question = questions[event.target.value];
+        if (question) reasonLabel.textContent = question;
+        submit.disabled = false;
+      });
+
+      form.addEventListener("reset", () => {
+        submit.disabled = true;
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const choice = form.querySelector("[name=rating]:checked");
+        document.getElementById("thanks-face").src = choice
+          .closest("label")
+          .querySelector("img").src;
+        document.getElementById("thanks-rating").textContent = choice.value;
+        form.hidden = true;
+        thanks.hidden = false;
+        document.getElementById("thanks-title").focus();
+      });
+
+      document.getElementById("edit").addEventListener("click", () => {
+        thanks.hidden = true;
+        form.hidden = false;
+        form.querySelector("[name=rating]:checked").focus();
+      });
+    </script>
+  </body>
+</html>
